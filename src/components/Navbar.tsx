@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Calculator, Phone } from "lucide-react";
+import { Menu, X, Calculator, Phone, CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Logo from "@/components/Logo";
 import { waLink } from "@/lib/contacto";
@@ -14,6 +14,7 @@ const Navbar = () => {
     { name: "Guías legales", href: "/guias" },
     { name: "Servicios", href: "/#servicios" },
     { name: "Precios", href: "/#precios" },
+    { name: "Agenda", href: "/agenda", icon: CalendarDays },
     { name: "Calculadora", href: "/calculadora-pension", icon: Calculator },
     { name: "FAQ", href: "/#faq" },
     { name: "Contacto", href: "/#contacto" },

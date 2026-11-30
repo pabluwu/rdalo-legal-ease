@@ -3,6 +3,7 @@ import Layout from "./Layout";
 import Index from "./pages/Index";
 import CalculadoraPension from "./pages/CalculadoraPension";
 import QuienesSomos from "./pages/QuienesSomos";
+import Agenda from "./pages/Agenda";
 import DivorcioEnChile from "./pages/DivorcioEnChile";
 import NotFound from "./pages/NotFound";
 import GuiasIndex from "./pages/guias/GuiasIndex";
@@ -18,6 +19,7 @@ export const routes: RouteRecord[] = [
       { index: true, Component: Index },
       { path: "calculadora-pension", Component: CalculadoraPension },
       { path: "quienes-somos", Component: QuienesSomos },
+      { path: "agenda", Component: Agenda },
       { path: "divorcio-en-chile", Component: DivorcioEnChile },
       // Las URLs viejas (/guias/*/marco-teorico y /guias/divorcio) se redirigen con 301
       // desde nginx: no existen como rutas de la app. Ver PLAN-SEO.md.

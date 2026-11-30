@@ -7,6 +7,7 @@ import Pricing from "@/components/Pricing";
 import FAQ from "@/components/FAQ";
 import HowWeWork from "@/components/HowWeWork";
 import FinalCTA from "@/components/FinalCTA";
+import AgendaCita from "@/components/AgendaCita";
 import Footer from "@/components/Footer";
 import Seo from "@/seo/Seo";
 import { AUTOR_ID, MIGUEL_ID, ORG_ID, SITE_URL } from "@/seo/entities";
@@ -75,6 +76,17 @@ const Index = () => {
         </section>
         <AsistenteLegal tema="general" />
         <HowWeWork />
+        <section id="agenda" className="py-20 px-6">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">Agenda tu hora</h2>
+              <p className="text-lg text-muted-foreground font-light max-w-2xl mx-auto">
+                Consulta legal de 30 minutos por videollamada o teléfono. Elige el día y la hora que te acomoden.
+              </p>
+            </div>
+            <AgendaCita />
+          </div>
+        </section>
         <section id="contacto">
           <FinalCTA />
         </section>

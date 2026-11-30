@@ -49,6 +49,11 @@ const Footer = () => {
               </Link>
             </li>
             <li>
+              <Link to="/agenda" className="text-muted-foreground hover:text-primary transition-colors">
+                Agenda tu hora
+              </Link>
+            </li>
+            <li>
               <Link to="/quienes-somos" className="text-muted-foreground hover:text-primary transition-colors">
                 Quiénes somos
               </Link>

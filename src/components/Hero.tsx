@@ -8,8 +8,8 @@ const Hero = () => {
     window.open(waLink("Hola, necesito asesoría legal"), "_blank");
   };
 
-  const scrollToContact = () => {
-    document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" });
+  const scrollToAgenda = () => {
+    document.getElementById("agenda")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -50,7 +50,7 @@ const Hero = () => {
             </Button>
             
             <Button 
-              onClick={scrollToContact}
+              onClick={scrollToAgenda}
               variant="outline"
               size="lg" 
               className="border-primary/30 text-foreground hover:bg-primary/5 rounded-full px-8 py-6 text-lg font-medium transition-all w-full sm:w-auto"
