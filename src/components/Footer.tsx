@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import Logo from "@/components/Logo";
-import { ABOGADOS, telLink, waLink } from "@/lib/contacto";
+import { ABOGADOS, INSTAGRAM, telLink, waLink } from "@/lib/contacto";
 
 const guideLinks = [
   { to: "/calculadora-pension", label: "Calculadora de pensión de alimentos" },
@@ -68,6 +68,16 @@ const Footer = () => {
                 Contacto por WhatsApp
               </a>
             </li>
+            <li>
+              <a
+                href={INSTAGRAM}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-primary transition-colors"
+              >
+                Instagram
+              </a>
+            </li>
           </ul>
         </nav>
       </div>
@@ -96,6 +106,16 @@ const Footer = () => {
                 <li>
                   <a href={`mailto:${abogado.email}`} className="text-muted-foreground hover:text-primary transition-colors">
                     {abogado.email}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={abogado.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground hover:text-primary transition-colors"
+                  >
+                    LinkedIn
                   </a>
                 </li>
               </ul>

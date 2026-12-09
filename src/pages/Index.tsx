@@ -11,7 +11,7 @@ import AgendaCita from "@/components/AgendaCita";
 import Footer from "@/components/Footer";
 import Seo from "@/seo/Seo";
 import { AUTOR_ID, MIGUEL_ID, ORG_ID, SITE_URL, orgRef } from "@/seo/entities";
-import { ABOGADOS } from "@/lib/contacto";
+import { ABOGADOS, INSTAGRAM } from "@/lib/contacto";
 import AsistenteLegal from "@/components/AsistenteLegal";
 
 const organizationJsonLd = {
@@ -26,6 +26,7 @@ const organizationJsonLd = {
   telephone: ABOGADOS[1].telefono.replace(/\s/g, ""),
   email: ABOGADOS[1].email,
   priceRange: "$20.000 - $200.000+",
+  sameAs: [INSTAGRAM],
   areaServed: {
     "@type": "Country",
     name: "Chile",

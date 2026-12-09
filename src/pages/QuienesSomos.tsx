@@ -21,6 +21,7 @@ const personJsonLd = {
   name: "Michelle Álvarez Villalón",
   url: `${SITE_URL}/quienes-somos`,
   jobTitle: "Abogada de Familia",
+  sameAs: [ABOGADOS[1].linkedin],
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "Universidad Andrés Bello",
@@ -41,6 +42,7 @@ const miguelJsonLd = {
   url: `${SITE_URL}/quienes-somos`,
   jobTitle: "Abogado",
   email: "miguelreyes@acuerdalo.cl",
+  sameAs: [ABOGADOS[0].linkedin],
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "Universidad Andrés Bello",
@@ -157,6 +159,14 @@ const QuienesSomos = () => {
                   </a>
                   <a href={`mailto:${abogado.email}`} className="block text-muted-foreground hover:text-primary transition-colors">
                     {abogado.email}
+                  </a>
+                  <a
+                    href={abogado.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-muted-foreground hover:text-primary transition-colors"
+                  >
+                    LinkedIn
                   </a>
                 </div>
               ))}
