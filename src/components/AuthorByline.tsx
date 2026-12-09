@@ -17,16 +17,18 @@ const FIRMAS: Record<Autor, { nombre: string; cargo: string }> = {
 type AuthorBylineProps = {
   updatedAt: string;
   autor?: Autor;
+  /** Reemplaza el cargo por defecto, p. ej. en guías fuera de la especialidad del autor. */
+  cargo?: string;
 };
 
-const AuthorByline = ({ updatedAt, autor = "michelle" }: AuthorBylineProps) => (
+const AuthorByline = ({ updatedAt, autor = "michelle", cargo }: AuthorBylineProps) => (
   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
     <span>
       Escrito por{" "}
       <Link to="/quienes-somos" className="text-primary hover:underline font-medium">
         {FIRMAS[autor].nombre}
       </Link>
-      , {FIRMAS[autor].cargo}
+      , {cargo ?? FIRMAS[autor].cargo}
     </span>
     <span aria-hidden="true">·</span>
     <span>Actualizado el {updatedAt}</span>

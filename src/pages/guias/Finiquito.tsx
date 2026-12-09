@@ -114,7 +114,10 @@ const Finiquito = () => {
                 contrato, cuánto tiempo tiene el empleador para pagarlo y qué revisar antes de
                 firmar, porque después es difícil reclamar.
               </p>
-              <AuthorByline updatedAt="9 de diciembre de 2026" />
+              <AuthorByline
+                updatedAt="9 de diciembre de 2026"
+                cargo="Abogada (Universidad Andrés Bello)"
+              />
             </div>
           </div>
         </header>
