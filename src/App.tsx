@@ -1,39 +1,41 @@
+import type { ComponentType } from "react";
 import type { RouteRecord } from "vite-react-ssg";
 import Layout from "./Layout";
-import Index from "./pages/Index";
-import CalculadoraPension from "./pages/CalculadoraPension";
-import QuienesSomos from "./pages/QuienesSomos";
-import Agenda from "./pages/Agenda";
-import DivorcioEnChile from "./pages/DivorcioEnChile";
-import NotFound from "./pages/NotFound";
-import GuiasIndex from "./pages/guias/GuiasIndex";
-import PensionAlimentosIndex from "./pages/guias/PensionAlimentosIndex";
-import VisitasCuidadoPersonalIndex from "./pages/guias/VisitasCuidadoPersonalIndex";
-import MedidasProteccionIndex from "./pages/guias/MedidasProteccionIndex";
+
+// Páginas con carga diferida (code splitting por ruta). vite-react-ssg resuelve cada
+// `lazy` durante el prerenderizado, así que el HTML estático sigue saliendo completo.
+// react-router espera `{ Component }`, de ahí el `.then(page)` sobre el export default.
+const page = (m: { default: ComponentType }) => ({ Component: m.default });
 
 export const routes: RouteRecord[] = [
   {
     path: "/",
     Component: Layout,
     children: [
-      { index: true, Component: Index },
-      { path: "calculadora-pension", Component: CalculadoraPension },
-      { path: "quienes-somos", Component: QuienesSomos },
-      { path: "agenda", Component: Agenda },
-      { path: "divorcio-en-chile", Component: DivorcioEnChile },
+      { index: true, lazy: () => import("./pages/Index").then(page) },
+      { path: "calculadora-pension", lazy: () => import("./pages/CalculadoraPension").then(page) },
+      { path: "quienes-somos", lazy: () => import("./pages/QuienesSomos").then(page) },
+      { path: "agenda", lazy: () => import("./pages/Agenda").then(page) },
+      { path: "divorcio-en-chile", lazy: () => import("./pages/DivorcioEnChile").then(page) },
       // Las URLs viejas (/guias/*/marco-teorico y /guias/divorcio) se redirigen con 301
       // desde nginx: no existen como rutas de la app. Ver PLAN-SEO.md.
-      { path: "guias", Component: GuiasIndex },
-      { path: "guias/pension-de-alimentos", Component: PensionAlimentosIndex },
+      { path: "guias", lazy: () => import("./pages/guias/GuiasIndex").then(page) },
+      {
+        path: "guias/pension-de-alimentos",
+        lazy: () => import("./pages/guias/PensionAlimentosIndex").then(page),
+      },
       {
         path: "guias/visitas-y-cuidado-personal",
-        Component: VisitasCuidadoPersonalIndex,
+        lazy: () => import("./pages/guias/VisitasCuidadoPersonalIndex").then(page),
       },
-      { path: "guias/medidas-de-proteccion", Component: MedidasProteccionIndex },
+      {
+        path: "guias/medidas-de-proteccion",
+        lazy: () => import("./pages/guias/MedidasProteccionIndex").then(page),
+      },
       // Ruta estática, prerenderizada, servida como página de error real (ver config nginx)
-      { path: "404", Component: NotFound },
+      { path: "404", lazy: () => import("./pages/NotFound").then(page) },
       // Fallback de cliente para navegación interna a rutas inexistentes
-      { path: "*", Component: NotFound },
+      { path: "*", lazy: () => import("./pages/NotFound").then(page) },
     ],
   },
 ];
