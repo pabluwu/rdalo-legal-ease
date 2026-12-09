@@ -178,7 +178,7 @@ const articleJsonLd = buildArticleJsonLd({
 });
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-  { name: "Home", path: "/" },
+  { name: "Inicio", path: "/" },
   { name: "Calculadora de pensión de alimentos", path: "/calculadora-pension" },
 ]);
 
@@ -308,7 +308,7 @@ const CalculadoraPension = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background">
       <Seo
         title={pageTitle}
         description={pageDescription}
@@ -317,6 +317,7 @@ const CalculadoraPension = () => {
       />
       <Navbar />
 
+      <article>
       {/* Hero simplified for "App feel" */}
       <section className="pt-20 pb-6 md:pt-32 md:pb-10 bg-gradient-to-b from-primary/5 to-background">
         <div className="container mx-auto px-4 text-center">
@@ -878,6 +879,7 @@ const CalculadoraPension = () => {
           </p>
         </div>
       </section>
+      </article>
 
       {/* Visible siempre, no solo tras calcular: escondido tras el resultado casi
           nadie llegaba a verlo, y su cáscara estática es contenido indexable.
@@ -959,7 +961,7 @@ const CalculadoraPension = () => {
       </Dialog>
 
       <Footer />
-    </div>
+    </main>
   );
 };
 

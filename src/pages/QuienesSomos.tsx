@@ -54,7 +54,7 @@ const miguelJsonLd = {
 };
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-  { name: "Home", path: "/" },
+  { name: "Inicio", path: "/" },
   { name: "Quiénes somos", path: "/quienes-somos" },
 ]);
 
@@ -74,7 +74,7 @@ const QuienesSomos = () => {
               <BreadcrumbList>
                 <BreadcrumbItem>
                   <BreadcrumbLink asChild>
-                    <Link to="/">Home</Link>
+                    <Link to="/">Inicio</Link>
                   </BreadcrumbLink>
                 </BreadcrumbItem>
                 <BreadcrumbSeparator />

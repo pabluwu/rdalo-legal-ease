@@ -10,7 +10,7 @@ import FinalCTA from "@/components/FinalCTA";
 import AgendaCita from "@/components/AgendaCita";
 import Footer from "@/components/Footer";
 import Seo from "@/seo/Seo";
-import { AUTOR_ID, MIGUEL_ID, ORG_ID, SITE_URL } from "@/seo/entities";
+import { AUTOR_ID, MIGUEL_ID, ORG_ID, SITE_URL, orgRef } from "@/seo/entities";
 import { ABOGADOS } from "@/lib/contacto";
 import AsistenteLegal from "@/components/AsistenteLegal";
 
@@ -42,6 +42,18 @@ const organizationJsonLd = {
   employee: [{ "@id": MIGUEL_ID }, { "@id": AUTOR_ID }],
 };
 
+// Sin SearchAction: el sitio no tiene buscador. El publisher apunta al mismo nodo
+// de la organización por @id.
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  name: "Acuérdalo",
+  url: SITE_URL,
+  inLanguage: "es-CL",
+  publisher: orgRef,
+};
+
 const Index = () => {
   const location = useLocation();
 
@@ -60,7 +72,7 @@ const Index = () => {
       <Seo
         title="Acuérdalo, estudio jurídico online en Chile | Familia, laboral, civil"
         description="Estudio jurídico 100% online en Chile. Asesoría en derecho de familia, laboral, civil, tributario y trámites extrajudiciales. Primera orientación gratuita."
-        jsonLd={organizationJsonLd}
+        jsonLd={[organizationJsonLd, websiteJsonLd]}
       />
       <Navbar />
       <div className="pt-16">
