@@ -293,6 +293,22 @@ Con C-01 abierto, es justo la señal que no conviene desperdiciar.
       Es lo que preserva la propiedad «0 huérfanas» que verificó la auditoría.
 - [ ] Reenviar el sitemap en Search Console tras el deploy — **requiere panel**
 
+#### IndexNow para el ecosistema Bing
+
+~94 % del tráfico de búsqueda llega por Bing/Yahoo/DuckDuckGo y Google casi no aporta, así que
+conviene que Bing se entere de los cambios al desplegar en lugar de esperar al rastreo.
+
+- [x] Clave IndexNow en `public/2a05021d0ff53cba31d603bf35f9f3fa.txt` (pública por diseño;
+      acaba en `dist/` tras el build).
+- [x] `scripts/indexnow.mjs` envía a `api.indexnow.org` las URLs de `dist/sitemap.xml`. Se
+      invoca como último paso del script SSH de `deploy.yml`, después del `reload` de nginx
+      (el sitemap solo existe en el VPS, donde se construye). Comprueba antes que la clave
+      responde 200 en producción, registra el código HTTP y **nunca falla el deploy**.
+      `--dry-run` imprime el payload sin enviar nada.
+- [ ] **Requiere panel:** verificar `acuerdalo.cl` en Bing Webmaster Tools (importando desde
+      Search Console) y enviar allí el sitemap. Hasta el primer deploy el fichero de clave no
+      está en producción, así que el primer envío real ocurre con ese deploy.
+
 ### 4.5 Verificación de la semana
 
 ```bash

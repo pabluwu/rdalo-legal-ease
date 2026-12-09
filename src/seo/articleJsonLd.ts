@@ -1,4 +1,5 @@
-import { SITE_URL, autorRef, orgRef } from "./entities";
+import type { Autor } from "@/components/AuthorByline";
+import { SITE_URL, autorRef, miguelRef, orgRef } from "./entities";
 
 type ArticleInput = {
   /** Titular de la guía, el mismo que ve el usuario en el H1. */
@@ -10,6 +11,8 @@ type ArticleInput = {
   datePublished: string;
   /** ISO 8601. Debe coincidir con la fecha que muestra `AuthorByline`. */
   dateModified: string;
+  /** Mismo valor que el `autor` de `AuthorByline`. Por defecto, Michelle. */
+  autor?: Autor;
 };
 
 /**
@@ -27,6 +30,7 @@ export function buildArticleJsonLd({
   path,
   datePublished,
   dateModified,
+  autor = "michelle",
 }: ArticleInput) {
   const url = `${SITE_URL}${path}`;
   return {
@@ -39,7 +43,7 @@ export function buildArticleJsonLd({
     inLanguage: "es-CL",
     datePublished,
     dateModified,
-    author: autorRef,
+    author: autor === "miguel" ? miguelRef : autorRef,
     publisher: orgRef,
     image: `${SITE_URL}/og-image.jpg`,
   };

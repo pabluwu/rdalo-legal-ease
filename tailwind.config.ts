@@ -14,7 +14,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        outfit: ['Outfit', 'sans-serif'],
+        outfit: ['Outfit Variable', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",

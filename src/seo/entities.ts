@@ -17,3 +17,6 @@ export const orgRef = { "@id": ORG_ID };
 
 /** Referencia ligera a la autora, para `author`. */
 export const autorRef = { "@id": AUTOR_ID };
+
+/** Referencia a Miguel, que firma las guías fuera de derecho de familia. */
+export const miguelRef = { "@id": MIGUEL_ID };

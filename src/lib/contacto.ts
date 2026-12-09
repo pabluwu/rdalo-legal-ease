@@ -3,9 +3,23 @@
  * o enlace en el sitio sale de aquí.
  */
 export const ABOGADOS = [
-  { nombre: "Miguel Reyes Rojas", telefono: "+56 9 8242 3082", wa: "56982423082", email: "miguelreyes@acuerdalo.cl" },
-  { nombre: "Michelle Álvarez Villalón", telefono: "+56 9 9775 7311", wa: "56997757311", email: "michellealvarez@acuerdalo.cl" },
+  {
+    nombre: "Miguel Reyes Rojas",
+    telefono: "+56 9 8242 3082",
+    wa: "56982423082",
+    email: "miguelreyes@acuerdalo.cl",
+    linkedin: "https://www.linkedin.com/in/miguel-reyes-abogado/",
+  },
+  {
+    nombre: "Michelle Álvarez Villalón",
+    telefono: "+56 9 9775 7311",
+    wa: "56997757311",
+    email: "michellealvarez@acuerdalo.cl",
+    linkedin: "https://www.linkedin.com/in/michelle-%C3%A1lvarez-7629202a2/",
+  },
 ];
+
+export const INSTAGRAM = "https://www.instagram.com/acuerdalo.cl/";
 
 export const WHATSAPP_PRINCIPAL = ABOGADOS[1].wa; // Michelle; cambiar aquí si se prefiere a Miguel
 
