@@ -280,10 +280,12 @@ const CondonacionTgr = () => {
                 </li>
               </ul>
               <p className="text-muted-foreground leading-relaxed mt-4">
-                Es un ejemplo simplificado: la Tesorería aplica reajustes y calcula el monto
-                exacto en su simulador. La diferencia entre ambas opciones suele ser menor que
-                el costo de quedarse fuera del beneficio.
+                Es un ejemplo simplificado: la Tesorería aplica reajustes y el monto exacto lo
+                informa al tramitar el convenio. La diferencia entre ambas opciones suele ser
+                menor que el costo de quedarse fuera del beneficio.
               </p>
+              {/* Pendiente: simulador propio de condonación (contado vs. convenio). Hoy no
+                  existe; cuando esté, enlazarlo aquí y en el recuadro lateral. */}
             </section>
 
             <section id="caducidad" className="scroll-mt-24">
@@ -310,8 +312,8 @@ const CondonacionTgr = () => {
                 Para el Crédito con Aval del Estado, la Tesorería habilitó un convenio propio, el
                 «CAE Total», en hasta 48 cuotas. Su plazo es más corto:{" "}
                 <strong className="text-foreground">hasta el 15 de enero de 2027</strong>. No
-                considera el comportamiento de pago anterior ni exige un límite de renta. Revisa
-                en el simulador de la TGR qué rebaja aplica a tu caso antes de pagar el pie.
+                considera el comportamiento de pago anterior ni exige un límite de renta. Antes de
+                pagar el pie, confirma con la Tesorería qué rebaja aplica a tu caso.
               </p>
             </section>
 
@@ -337,8 +339,8 @@ const CondonacionTgr = () => {
                   2026 la Clave Tributaria del SII queda solo para empresas.
                 </li>
                 <li>
-                  Elige convenio fiscal (impuestos) o territorial (contribuciones) y revisa en el
-                  simulador qué deudas aparecen y cuánto se condona.
+                  Elige convenio fiscal (impuestos) o territorial (contribuciones) y revisa qué
+                  deudas aparecen a tu nombre y cuánto se condona.
                 </li>
                 <li>
                   Escoge contado o número de cuotas. El convenio se activa al pagar el pie, que
@@ -361,7 +363,7 @@ const CondonacionTgr = () => {
               <p className="text-muted-foreground leading-relaxed">
                 La Tesorería cobra sus deudas con un procedimiento ejecutivo propio, que puede
                 terminar en embargo y remate de bienes. Si tu deuda ya está en esa etapa,
-                revisa en el simulador si aparece habilitada para el convenio y, si no aparece,
+                revisa en el portal de la TGR si aparece habilitada para el convenio y, si no aparece,
                 no la des por perdida: la TGR tiene además una vía de condonación excepcional
                 que se solicita por separado.
               </p>

@@ -276,6 +276,9 @@ const Finiquito = () => {
                 indemnización lo que aportó al seguro de cesantía. Revisa que ese descuento
                 aparezca detallado.
               </p>
+              {/* Pendiente: calculadora de finiquito por causal (años de servicio, aviso
+                  previo, feriado proporcional y recargo del art. 168), al estilo de
+                  /calculadora-pension. Hoy no existe; cuando esté, enlazarla aquí. */}
             </section>
 
             <section id="plazo-fijo" className="scroll-mt-24">
