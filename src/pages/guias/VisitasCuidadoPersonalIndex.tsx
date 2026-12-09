@@ -97,7 +97,7 @@ const articleJsonLd = buildArticleJsonLd({
 });
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-  { name: "Home", path: "/" },
+  { name: "Inicio", path: "/" },
   { name: "Guías", path: "/guias" },
   { name: "Visitas y cuidado personal", path: "/guias/visitas-y-cuidado-personal" },
 ]);
@@ -119,7 +119,7 @@ const VisitasCuidadoPersonalIndex = () => {
               <BreadcrumbList>
                 <BreadcrumbItem>
                   <BreadcrumbLink asChild>
-                    <Link to="/">Home</Link>
+                    <Link to="/">Inicio</Link>
                   </BreadcrumbLink>
                 </BreadcrumbItem>
                 <BreadcrumbSeparator />

@@ -15,7 +15,7 @@ import {
 import { waLink } from "@/lib/contacto";
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-  { name: "Home", path: "/" },
+  { name: "Inicio", path: "/" },
   { name: "Guías", path: "/guias" },
 ]);
 
@@ -35,7 +35,7 @@ const GuiasIndex = () => {
               <BreadcrumbList>
                 <BreadcrumbItem>
                   <BreadcrumbLink asChild>
-                    <Link to="/">Home</Link>
+                    <Link to="/">Inicio</Link>
                   </BreadcrumbLink>
                 </BreadcrumbItem>
                 <BreadcrumbSeparator />
