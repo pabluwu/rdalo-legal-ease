@@ -50,3 +50,8 @@ jobs:
             sudo rsync -av --delete --exclude='.well-known' \
               ~/acuerdalo-landing/rdalo-legal-ease/dist/ /var/www/acuerdalo/
             sudo systemctl reload nginx
+
+            # 4. Avisar a IndexNow (Bing y otros) con las URLs de dist/sitemap.xml.
+            # Nunca debe tumbar el deploy: el script sale con 0 aunque falle y el
+            # || true cubre cualquier otro caso (set -e está activo).
+            node scripts/indexnow.mjs dist || true
