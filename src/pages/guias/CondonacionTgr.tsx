@@ -62,7 +62,6 @@ const articleJsonLd = buildArticleJsonLd({
   path: "/guias/convenio-y-condonacion-tgr",
   datePublished: "2026-12-09",
   dateModified: "2026-12-09",
-  autor: "miguel",
 });
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
@@ -116,7 +115,7 @@ const CondonacionTgr = () => {
                 sin la mayor parte de los intereses y multas. Qué deudas entran, cuánto se
                 ahorra al contado o en cuotas, y qué errores hacen perder el beneficio.
               </p>
-              <AuthorByline updatedAt="9 de diciembre de 2026" autor="miguel" />
+              <AuthorByline updatedAt="9 de diciembre de 2026" />
             </div>
           </div>
         </header>

@@ -60,7 +60,6 @@ const articleJsonLd = buildArticleJsonLd({
   path: "/guias/finiquito",
   datePublished: "2026-12-09",
   dateModified: "2026-12-09",
-  autor: "miguel",
 });
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
@@ -115,7 +114,7 @@ const Finiquito = () => {
                 contrato, cuánto tiempo tiene el empleador para pagarlo y qué revisar antes de
                 firmar, porque después es difícil reclamar.
               </p>
-              <AuthorByline updatedAt="9 de diciembre de 2026" autor="miguel" />
+              <AuthorByline updatedAt="9 de diciembre de 2026" />
             </div>
           </div>
         </header>
