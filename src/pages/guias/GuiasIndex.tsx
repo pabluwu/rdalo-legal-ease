@@ -24,7 +24,7 @@ const GuiasIndex = () => {
     <main className="min-h-screen bg-background font-outfit">
       <Seo
         title="Guías legales en Chile | Acuérdalo"
-        description="Guías legales en Chile organizadas por tema: pensión de alimentos, divorcio, visitas y cuidado personal, y medidas de protección."
+        description="Guías legales en Chile por tema: pensión de alimentos, divorcio, visitas y cuidado personal, medidas de protección, finiquito y condonación de deudas TGR."
         jsonLd={breadcrumbJsonLd}
       />
       <Navbar />
@@ -51,9 +51,8 @@ const GuiasIndex = () => {
               Guías legales por categoría
             </h1>
             <p className="text-lg text-muted-foreground max-w-3xl mt-4">
-              Cuatro guías de derecho de familia chileno, escritas para quien no es abogado:
-              pensión de alimentos, divorcio, cuidado personal y visitas, y medidas de
-              protección. Cada una parte del problema concreto —cuánto, cuándo, qué pasa
+              Guías de derecho chileno escritas para quien no es abogado: familia, laboral y
+              tributario. Cada una parte del problema concreto —cuánto, cuándo, qué pasa
               si— y cita la ley que lo respalda.
             </p>
             <p className="text-muted-foreground max-w-3xl mt-3">
@@ -138,6 +137,37 @@ const GuiasIndex = () => {
                 <li>
                   <Link className="hover:underline" to="/guias/medidas-de-proteccion">
                     Medidas de protección por vulneración de derechos
+                  </Link>
+                </li>
+              </ul>
+            </article>
+
+            <article className="rounded-2xl border border-border bg-card p-6">
+              <h2 className="text-2xl font-semibold text-foreground mb-3">Laboral</h2>
+              <p className="text-muted-foreground mb-4">
+                Qué debe incluir tu finiquito según la causal, el plazo para pagarlo, cómo
+                firmarlo con reserva de derechos y qué hacer si el despido fue injustificado.
+              </p>
+              <ul className="text-primary space-y-2 text-sm">
+                <li>
+                  <Link className="hover:underline" to="/guias/finiquito">
+                    Finiquito: plazos, pago y reserva de derechos
+                  </Link>
+                </li>
+              </ul>
+            </article>
+
+            <article className="rounded-2xl border border-border bg-card p-6">
+              <h2 className="text-2xl font-semibold text-foreground mb-3">Tributario</h2>
+              <p className="text-muted-foreground mb-4">
+                La condonación de intereses y multas de la Tesorería por la Ley de
+                Reconstrucción: quién califica, contado o convenio, y el plazo del 15 de abril
+                de 2027.
+              </p>
+              <ul className="text-primary space-y-2 text-sm">
+                <li>
+                  <Link className="hover:underline" to="/guias/convenio-y-condonacion-tgr">
+                    Condonación de deudas TGR: convenio y plazos
                   </Link>
                 </li>
               </ul>

@@ -32,6 +32,11 @@ export const routes: RouteRecord[] = [
         path: "guias/medidas-de-proteccion",
         lazy: () => import("./pages/guias/MedidasProteccionIndex").then(page),
       },
+      {
+        path: "guias/convenio-y-condonacion-tgr",
+        lazy: () => import("./pages/guias/CondonacionTgr").then(page),
+      },
+      { path: "guias/finiquito", lazy: () => import("./pages/guias/Finiquito").then(page) },
       // Ruta estática, prerenderizada, servida como página de error real (ver config nginx)
       { path: "404", lazy: () => import("./pages/NotFound").then(page) },
       // Fallback de cliente para navegación interna a rutas inexistentes
