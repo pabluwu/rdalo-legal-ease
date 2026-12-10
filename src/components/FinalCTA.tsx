@@ -138,23 +138,27 @@ const FinalCTA = () => {
                   <div key={abogado.email}>
                     <p className="text-sm font-semibold text-foreground mb-2">{abogado.nombre}</p>
                     <ul className="space-y-1.5 text-sm">
-                      <li>
-                        <a href={telLink(abogado.telefono)} className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
-                          <Phone className="h-4 w-4 shrink-0" />
-                          {abogado.telefono}
-                        </a>
-                      </li>
-                      <li>
-                        <a
-                          href={`https://wa.me/${abogado.wa}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
-                        >
-                          <MessageCircle className="h-4 w-4 shrink-0" />
-                          WhatsApp
-                        </a>
-                      </li>
+                      {abogado.telefono && (
+                        <li>
+                          <a href={telLink(abogado.telefono)} className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
+                            <Phone className="h-4 w-4 shrink-0" />
+                            {abogado.telefono}
+                          </a>
+                        </li>
+                      )}
+                      {abogado.wa && (
+                        <li>
+                          <a
+                            href={`https://wa.me/${abogado.wa}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
+                          >
+                            <MessageCircle className="h-4 w-4 shrink-0" />
+                            WhatsApp
+                          </a>
+                        </li>
+                      )}
                       <li>
                         <a href={`mailto:${abogado.email}`} className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors break-all">
                           <Mail className="h-4 w-4 shrink-0" />

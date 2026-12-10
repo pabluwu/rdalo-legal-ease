@@ -83,26 +83,30 @@ const Footer = () => {
       </div>
 
       <div className="max-w-6xl mx-auto mt-10 pt-6 border-t border-border">
-        <div className="grid gap-6 sm:grid-cols-2 mb-6">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 mb-6">
           {ABOGADOS.map((abogado) => (
             <div key={abogado.email}>
               <p className="text-sm font-semibold text-foreground">{abogado.nombre}</p>
               <ul className="mt-2 space-y-1 text-sm">
-                <li>
-                  <a href={telLink(abogado.telefono)} className="text-muted-foreground hover:text-primary transition-colors">
-                    {abogado.telefono}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={`https://wa.me/${abogado.wa}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    WhatsApp
-                  </a>
-                </li>
+                {abogado.telefono && (
+                  <li>
+                    <a href={telLink(abogado.telefono)} className="text-muted-foreground hover:text-primary transition-colors">
+                      {abogado.telefono}
+                    </a>
+                  </li>
+                )}
+                {abogado.wa && (
+                  <li>
+                    <a
+                      href={`https://wa.me/${abogado.wa}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-muted-foreground hover:text-primary transition-colors"
+                    >
+                      WhatsApp
+                    </a>
+                  </li>
+                )}
                 <li>
                   <a href={`mailto:${abogado.email}`} className="text-muted-foreground hover:text-primary transition-colors">
                     {abogado.email}
