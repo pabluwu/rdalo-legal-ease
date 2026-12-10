@@ -84,17 +84,16 @@ const daniellaJsonLd = {
 
 type FichaProps = {
   abogado: (typeof ABOGADOS)[number];
-  cargo: string;
   /** Solo la primera ficha entra en el primer pantallazo. */
   prioritaria?: boolean;
   children: ReactNode;
 };
 
-const Ficha = ({ abogado, cargo, prioritaria = false, children }: FichaProps) => (
+const Ficha = ({ abogado, prioritaria = false, children }: FichaProps) => (
   <article className="rounded-2xl border border-border bg-card p-6 md:p-8 mb-6 flex flex-col sm:flex-row gap-6">
     <img
       src={abogado.foto}
-      alt={`${abogado.nombre}, ${cargo.split(" · ")[0].toLowerCase()} de Acuérdalo`}
+      alt={`${abogado.nombre}, ${abogado.cargo.toLowerCase()} de Acuérdalo`}
       width={640}
       height={800}
       loading={prioritaria ? "eager" : "lazy"}
@@ -104,7 +103,9 @@ const Ficha = ({ abogado, cargo, prioritaria = false, children }: FichaProps) =>
     />
     <div>
       <h2 className="text-2xl font-semibold text-foreground mb-2">{abogado.nombre}</h2>
-      <p className="text-sm font-medium text-primary mb-4">{cargo}</p>
+      <p className="text-sm font-medium text-primary mb-4">
+        {abogado.cargo} · Universidad Andrés Bello
+      </p>
       {children}
       <a
         href={abogado.linkedin}
@@ -163,7 +164,7 @@ const QuienesSomos = () => {
         </header>
 
         <section className="max-w-5xl mx-auto px-6 py-12">
-          <Ficha abogado={MIGUEL} cargo="Abogado · Universidad Andrés Bello" prioritaria>
+          <Ficha abogado={MIGUEL} prioritaria>
             <p className="text-muted-foreground leading-relaxed">
               Miguel es abogado de la Universidad Andrés Bello y parte del equipo de Acuérdalo,
               estudio jurídico que atiende casos laborales, de familia, civiles y tributarios,
@@ -171,7 +172,7 @@ const QuienesSomos = () => {
             </p>
           </Ficha>
 
-          <Ficha abogado={MICHELLE} cargo="Abogada · Universidad Andrés Bello">
+          <Ficha abogado={MICHELLE}>
             <p className="text-muted-foreground leading-relaxed">
               Michelle es la abogada responsable del contenido legal de Acuérdalo y de la
               orientación que reciben quienes nos contactan. Su trabajo se centra en derecho de
@@ -185,7 +186,7 @@ const QuienesSomos = () => {
             </p>
           </Ficha>
 
-          <Ficha abogado={DANIELLA} cargo="Abogada · Universidad Andrés Bello">
+          <Ficha abogado={DANIELLA}>
             <p className="text-muted-foreground leading-relaxed">
               Daniella es abogada de la Universidad Andrés Bello y la incorporación más reciente
               del equipo de Acuérdalo. Atiende, junto a Miguel y Michelle, las consultas que

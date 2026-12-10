@@ -11,6 +11,7 @@ const Navbar = () => {
 
   const navLinks = [
     { name: "Inicio", href: "/" },
+    { name: "Nosotros", href: "/quienes-somos" },
     { name: "Guías legales", href: "/guias" },
     { name: "Servicios", href: "/#servicios" },
     { name: "Precios", href: "/#precios" },
@@ -41,7 +42,7 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-6">
             {navLinks.map((link) => (
               link.href.startsWith("/#") ? (
                 <Link
@@ -79,7 +80,7 @@ const Navbar = () => {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2 text-foreground"
+            className="lg:hidden p-2 text-foreground"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
           >
@@ -89,7 +90,7 @@ const Navbar = () => {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden py-4 border-t border-border">
+          <div className="lg:hidden py-4 border-t border-border">
             <div className="flex flex-col gap-3">
               {navLinks.map((link) => (
                 link.href.startsWith("/#") ? (

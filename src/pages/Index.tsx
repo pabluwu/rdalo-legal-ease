@@ -6,11 +6,12 @@ import Services from "@/components/Services";
 import Pricing from "@/components/Pricing";
 import FAQ from "@/components/FAQ";
 import HowWeWork from "@/components/HowWeWork";
+import Equipo from "@/components/Equipo";
 import FinalCTA from "@/components/FinalCTA";
 import AgendaCita from "@/components/AgendaCita";
 import Footer from "@/components/Footer";
 import Seo from "@/seo/Seo";
-import { AUTOR_ID, MIGUEL_ID, ORG_ID, SITE_URL, orgRef } from "@/seo/entities";
+import { AUTOR_ID, DANIELLA_ID, MIGUEL_ID, ORG_ID, SITE_URL, orgRef } from "@/seo/entities";
 import { ABOGADOS, INSTAGRAM } from "@/lib/contacto";
 import AsistenteLegal from "@/components/AsistenteLegal";
 
@@ -40,7 +41,7 @@ const organizationJsonLd = {
     "Derecho tributario",
     "Trámites extrajudiciales",
   ],
-  employee: [{ "@id": MIGUEL_ID }, { "@id": AUTOR_ID }],
+  employee: [{ "@id": MIGUEL_ID }, { "@id": AUTOR_ID }, { "@id": DANIELLA_ID }],
 };
 
 // Sin SearchAction: el sitio no tiene buscador. El publisher apunta al mismo nodo
@@ -81,6 +82,7 @@ const Index = () => {
         <section id="servicios">
           <Services />
         </section>
+        <Equipo />
         <section id="precios">
           <Pricing />
         </section>
