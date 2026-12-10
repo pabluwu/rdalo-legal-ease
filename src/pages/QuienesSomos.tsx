@@ -23,7 +23,7 @@ const personJsonLd = {
   "@id": AUTOR_ID,
   name: "Michelle Álvarez Villalón",
   url: `${SITE_URL}/quienes-somos`,
-  jobTitle: "Abogada de Familia",
+  jobTitle: "Abogada",
   image: `${SITE_URL}${MICHELLE.foto}`,
   sameAs: [MICHELLE.linkedin],
   alumniOf: {
@@ -171,7 +171,7 @@ const QuienesSomos = () => {
             </p>
           </Ficha>
 
-          <Ficha abogado={MICHELLE} cargo="Abogada de Familia · Universidad Andrés Bello">
+          <Ficha abogado={MICHELLE} cargo="Abogada · Universidad Andrés Bello">
             <p className="text-muted-foreground leading-relaxed">
               Michelle es la abogada responsable del contenido legal de Acuérdalo y de la
               orientación que reciben quienes nos contactan. Su trabajo se centra en derecho de

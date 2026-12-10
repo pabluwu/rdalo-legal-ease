@@ -115,10 +115,7 @@ const CondonacionTgr = () => {
                 sin la mayor parte de los intereses y multas. Qué deudas entran, cuánto se
                 ahorra al contado o en cuotas, y qué errores hacen perder el beneficio.
               </p>
-              <AuthorByline
-                updatedAt="9 de diciembre de 2026"
-                cargo="Abogada (Universidad Andrés Bello)"
-              />
+              <AuthorByline updatedAt="9 de diciembre de 2026" />
             </div>
           </div>
         </header>
