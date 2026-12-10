@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Seo from "@/seo/Seo";
-import { AUTOR_ID, MIGUEL_ID, ORG_ID, SITE_URL } from "@/seo/entities";
+import { AUTOR_ID, DANIELLA_ID, MIGUEL_ID, ORG_ID, SITE_URL } from "@/seo/entities";
 import { buildBreadcrumbJsonLd } from "@/seo/breadcrumbJsonLd";
 import {
   Breadcrumb,
@@ -12,7 +12,10 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
+import type { ReactNode } from "react";
 import { ABOGADOS, telLink, waLink } from "@/lib/contacto";
+
+const [MIGUEL, MICHELLE, DANIELLA] = ABOGADOS;
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -21,7 +24,8 @@ const personJsonLd = {
   name: "Michelle Álvarez Villalón",
   url: `${SITE_URL}/quienes-somos`,
   jobTitle: "Abogada de Familia",
-  sameAs: [ABOGADOS[1].linkedin],
+  image: `${SITE_URL}${MICHELLE.foto}`,
+  sameAs: [MICHELLE.linkedin],
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "Universidad Andrés Bello",
@@ -41,8 +45,9 @@ const miguelJsonLd = {
   name: "Miguel Reyes Rojas",
   url: `${SITE_URL}/quienes-somos`,
   jobTitle: "Abogado",
-  email: "miguelreyes@acuerdalo.cl",
-  sameAs: [ABOGADOS[0].linkedin],
+  email: MIGUEL.email,
+  image: `${SITE_URL}${MIGUEL.foto}`,
+  sameAs: [MIGUEL.linkedin],
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "Universidad Andrés Bello",
@@ -55,6 +60,64 @@ const miguelJsonLd = {
   },
 };
 
+const daniellaJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": DANIELLA_ID,
+  name: DANIELLA.nombre,
+  url: `${SITE_URL}/quienes-somos`,
+  jobTitle: "Abogada",
+  email: DANIELLA.email,
+  image: `${SITE_URL}${DANIELLA.foto}`,
+  sameAs: [DANIELLA.linkedin],
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Universidad Andrés Bello",
+  },
+  worksFor: {
+    "@type": "LegalService",
+    "@id": ORG_ID,
+    name: "Acuérdalo",
+    url: SITE_URL,
+  },
+};
+
+type FichaProps = {
+  abogado: (typeof ABOGADOS)[number];
+  cargo: string;
+  /** Solo la primera ficha entra en el primer pantallazo. */
+  prioritaria?: boolean;
+  children: ReactNode;
+};
+
+const Ficha = ({ abogado, cargo, prioritaria = false, children }: FichaProps) => (
+  <article className="rounded-2xl border border-border bg-card p-6 md:p-8 mb-6 flex flex-col sm:flex-row gap-6">
+    <img
+      src={abogado.foto}
+      alt={`${abogado.nombre}, ${cargo.split(" · ")[0].toLowerCase()} de Acuérdalo`}
+      width={640}
+      height={800}
+      loading={prioritaria ? "eager" : "lazy"}
+      fetchPriority={prioritaria ? "high" : "auto"}
+      decoding="async"
+      className="w-40 sm:w-48 aspect-[4/5] h-auto rounded-xl object-cover shrink-0 self-start"
+    />
+    <div>
+      <h2 className="text-2xl font-semibold text-foreground mb-2">{abogado.nombre}</h2>
+      <p className="text-sm font-medium text-primary mb-4">{cargo}</p>
+      {children}
+      <a
+        href={abogado.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-block mt-4 text-sm font-medium text-primary hover:underline"
+      >
+        Perfil en LinkedIn
+      </a>
+    </div>
+  </article>
+);
+
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
   { name: "Inicio", path: "/" },
   { name: "Quiénes somos", path: "/quienes-somos" },
@@ -65,8 +128,8 @@ const QuienesSomos = () => {
     <main className="min-h-screen bg-background font-outfit">
       <Seo
         title="Quiénes somos | Acuérdalo"
-        description="Conoce a Miguel Reyes Rojas y Michelle Álvarez Villalón, abogados de la Universidad Andrés Bello, y el enfoque de Acuérdalo, estudio jurídico online en Chile."
-        jsonLd={[personJsonLd, miguelJsonLd, breadcrumbJsonLd]}
+        description="Conoce a Miguel Reyes, Michelle Álvarez y Daniella Carter, abogados de la Universidad Andrés Bello, y el enfoque de Acuérdalo, estudio jurídico online en Chile."
+        jsonLd={[personJsonLd, miguelJsonLd, daniellaJsonLd, breadcrumbJsonLd]}
       />
       <Navbar />
       <div className="pt-16">
@@ -100,27 +163,15 @@ const QuienesSomos = () => {
         </header>
 
         <section className="max-w-5xl mx-auto px-6 py-12">
-          <article className="rounded-2xl border border-border bg-card p-6 md:p-8 mb-6">
-            <h2 className="text-2xl font-semibold text-foreground mb-2">
-              Miguel Reyes Rojas
-            </h2>
-            <p className="text-sm font-medium text-primary mb-4">
-              Abogado · Universidad Andrés Bello
-            </p>
+          <Ficha abogado={MIGUEL} cargo="Abogado · Universidad Andrés Bello" prioritaria>
             <p className="text-muted-foreground leading-relaxed">
               Miguel es abogado de la Universidad Andrés Bello y parte del equipo de Acuérdalo,
               estudio jurídico que atiende casos laborales, de familia, civiles y tributarios,
               además de trámites extrajudiciales, 100% online en todo Chile.
             </p>
-          </article>
+          </Ficha>
 
-          <article className="rounded-2xl border border-border bg-card p-6 md:p-8">
-            <h2 className="text-2xl font-semibold text-foreground mb-2">
-              Michelle Álvarez Villalón
-            </h2>
-            <p className="text-sm font-medium text-primary mb-4">
-              Abogada de Familia · Universidad Andrés Bello
-            </p>
+          <Ficha abogado={MICHELLE} cargo="Abogada de Familia · Universidad Andrés Bello">
             <p className="text-muted-foreground leading-relaxed">
               Michelle es la abogada responsable del contenido legal de Acuérdalo y de la
               orientación que reciben quienes nos contactan. Su trabajo se centra en derecho de
@@ -132,9 +183,17 @@ const QuienesSomos = () => {
               con referencias a la normativa vigente (Código Civil, Ley N° 19.947, Ley N° 14.908,
               Ley N° 19.968, entre otras) para que la información se mantenga clara y actualizada.
             </p>
-          </article>
+          </Ficha>
 
-          <article className="rounded-2xl border border-border bg-muted/40 p-6 md:p-8 mt-6">
+          <Ficha abogado={DANIELLA} cargo="Abogada · Universidad Andrés Bello">
+            <p className="text-muted-foreground leading-relaxed">
+              Daniella es abogada de la Universidad Andrés Bello y la incorporación más reciente
+              del equipo de Acuérdalo. Atiende, junto a Miguel y Michelle, las consultas que
+              recibimos de todo Chile, 100% online.
+            </p>
+          </Ficha>
+
+          <article className="rounded-2xl border border-border bg-muted/40 p-6 md:p-8">
             <h2 className="text-xl font-semibold text-foreground mb-3">
               ¿Necesitas orientación con tu caso?
             </h2>
@@ -150,13 +209,15 @@ const QuienesSomos = () => {
             >
               Hablar por WhatsApp
             </a>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 text-sm">
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 text-sm">
               {ABOGADOS.map((abogado) => (
                 <div key={abogado.email}>
                   <p className="font-semibold text-foreground">{abogado.nombre}</p>
-                  <a href={telLink(abogado.telefono)} className="block text-muted-foreground hover:text-primary transition-colors">
-                    {abogado.telefono}
-                  </a>
+                  {abogado.telefono && (
+                    <a href={telLink(abogado.telefono)} className="block text-muted-foreground hover:text-primary transition-colors">
+                      {abogado.telefono}
+                    </a>
+                  )}
                   <a href={`mailto:${abogado.email}`} className="block text-muted-foreground hover:text-primary transition-colors">
                     {abogado.email}
                   </a>

@@ -23,7 +23,7 @@ const organizationJsonLd = {
   url: SITE_URL,
   image: `${SITE_URL}/og-image.jpg`,
   logo: `${SITE_URL}/logo.svg`,
-  telephone: ABOGADOS[1].telefono.replace(/\s/g, ""),
+  telephone: ABOGADOS[1].telefono!.replace(/\s/g, ""),
   email: ABOGADOS[1].email,
   priceRange: "$20.000 - $200.000+",
   sameAs: [INSTAGRAM],

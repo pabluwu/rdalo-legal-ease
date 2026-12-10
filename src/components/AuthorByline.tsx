@@ -5,7 +5,7 @@ export type Autor = "michelle" | "miguel";
 
 const FIRMAS: Record<Autor, { nombre: string; cargo: string }> = {
   michelle: {
-    nombre: "Michelle Alvarez Villalón",
+    nombre: "Michelle Álvarez Villalón",
     cargo: "Abogada de Familia (Universidad Andrés Bello)",
   },
   miguel: {
