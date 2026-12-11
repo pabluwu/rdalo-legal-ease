@@ -73,7 +73,7 @@ const Finiquito = () => {
     <main className="min-h-screen bg-background font-outfit">
       <Seo
         title="Finiquito en Chile: plazos, pago y reserva de derechos | Acuérdalo"
-        description="Qué incluye tu finiquito según la causal, el plazo de 10 días hábiles para pagarlo, cómo firmarlo con reserva de derechos y qué hacer si no te pagan o el despido fue injustificado."
+        description="Qué incluye tu finiquito según la causal, el plazo de 10 días hábiles para pagarlo, cómo firmar con reserva de derechos y qué hacer si no te pagan."
         robots="index,follow"
         jsonLd={[articleJsonLd, breadcrumbJsonLd]}
       />

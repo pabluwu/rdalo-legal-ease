@@ -41,6 +41,8 @@ export const ABOGADOS: Abogado[] = [
   {
     nombre: "Daniella Carter Manterola",
     cargo: "Abogada",
+    telefono: "+56 9 4049 3997",
+    wa: "56940493997",
     email: "daniellacarter@acuerdalo.cl",
     linkedin: "https://www.linkedin.com/in/daniella-carter-manterola-52887743a/",
     foto: "/equipo/daniella-carter.jpg",

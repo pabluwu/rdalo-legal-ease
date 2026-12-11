@@ -75,7 +75,7 @@ const CondonacionTgr = () => {
     <main className="min-h-screen bg-background font-outfit">
       <Seo
         title="Condonación de deudas TGR 2027: convenio y plazos | Acuérdalo"
-        description="Condonación de hasta 100% de intereses y 80% de multas en la Tesorería por la Ley 21.850. Quién califica, contado o convenio en 48 cuotas y plazo hasta el 15 de abril de 2027."
+        description="Condonación de hasta 100% de intereses y 80% de multas en Tesorería (Ley 21.850). Quién califica, convenio en 48 cuotas y plazo al 15 de abril de 2027."
         robots="index,follow"
         jsonLd={[articleJsonLd, breadcrumbJsonLd]}
       />
