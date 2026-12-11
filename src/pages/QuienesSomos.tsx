@@ -219,6 +219,16 @@ const QuienesSomos = () => {
                       {abogado.telefono}
                     </a>
                   )}
+                  {abogado.wa && (
+                    <a
+                      href={`https://wa.me/${abogado.wa}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block text-muted-foreground hover:text-primary transition-colors"
+                    >
+                      WhatsApp
+                    </a>
+                  )}
                   <a href={`mailto:${abogado.email}`} className="block text-muted-foreground hover:text-primary transition-colors">
                     {abogado.email}
                   </a>
