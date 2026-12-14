@@ -9,7 +9,6 @@ import {
   Info,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import AsistenteLegal from "@/components/AsistenteLegal";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -21,6 +20,9 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import ModalCalculadora, { WizardData } from "@/components/ModalCalculadora";
+import CalculadoraAlimentosForm, {
+  type CalculoMostrado,
+} from "@/components/CalculadoraAlimentosForm";
 import { useToast } from "@/hooks/use-toast";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
@@ -30,21 +32,17 @@ import AuthorByline from "@/components/AuthorByline";
 import { buildBreadcrumbJsonLd } from "@/seo/breadcrumbJsonLd";
 import { buildArticleJsonLd } from "@/seo/articleJsonLd";
 import { waLink } from "@/lib/contacto";
+import { CONSTANTES, calcularAlimentos, minimoLegal } from "@/lib/calculoAlimentos";
+import { formatoCLP } from "@/lib/montos";
 
-// Fuente unica del ingreso minimo mensual: el calculo, la tabla de minimos, los
-// ejemplos y el JSON-LD de FAQ derivan todos de esta constante. Antes el codigo
-// usaba 539.000 y el texto decia 529.000, de modo que la pagina se contradecia a
-// si misma. Al cambiar este numero se actualiza toda la pagina.
-// Vigente desde el 21 de septiembre de 2026.
-const INGRESO_MINIMO = 553553;
-
-// Minimos legales por numero de hijos (Ley N 14.908): 40% de un ingreso minimo
-// para un hijo, 30% por cada hijo cuando son dos o mas.
-const porcentajeMinimoLegal = (hijos: number) =>
-  hijos === 1 ? 0.4 : 0.3 * hijos;
-
-/** Tope legal: la pension no puede superar el 50% de las rentas del alimentante. */
-const TOPE_LEGAL = 0.5;
+// Fuente unica del ingreso minimo: vive en `calculoAlimentos.ts` y de ahi derivan
+// el calculo, la tabla de minimos, los ejemplos y el JSON-LD de FAQ. Al cambiarlo
+// se actualiza toda la pagina. Antes el codigo usaba 539.000 y el texto decia
+// 529.000, de modo que la pagina se contradecia a si misma.
+// OJO: la especificacion de los abogados (dic-2026) indica "Ley 21.830, vigente
+// desde el 1 de mayo de 2026"; el comentario anterior decia 21 de septiembre.
+// El monto es el mismo ($553.553); falta confirmar la fecha de vigencia.
+const INGRESO_MINIMO = CONSTANTES.IMR;
 
 // Tramos para analitica. Se registra el rango, nunca la cifra exacta: sirve igual
 // para saber con que sueldos e ingresos se usa la calculadora, sin guardar la
@@ -67,58 +65,27 @@ const tramoMonto = (monto: number) => {
   return "5_sobre_1500k";
 };
 
-const formatoCLP = (valor: number) =>
-  new Intl.NumberFormat("es-CL", {
-    style: "currency",
-    currency: "CLP",
-    minimumFractionDigits: 0,
-  }).format(Math.round(valor));
-
 /**
- * Convierte lo que escribe la persona a un monto en pesos. En Chile el punto es
- * separador de miles ("800.000") y la coma el decimal ("800,5"). `parseFloat`
- * sobre "800.000" daba 800 y el calculo caia en silencio al minimo legal.
- * Devuelve NaN si no hay ningun digito.
+ * Monto que da la calculadora cuando solo se conocen el ingreso de quien paga y
+ * el numero de hijos (sin gastos): el minimo legal del art. 3, acotado por el
+ * tope del 50 % del art. 7. La tabla "segun sueldo" se genera con esta funcion,
+ * de modo que no puede contradecir a la calculadora.
  */
-const parseMontoCLP = (texto: string): number => {
-  const limpio = texto.replace(/[^\d,]/g, "");
-  if (!/\d/.test(limpio)) return NaN;
-  return parseFloat(limpio.replace(",", "."));
-};
+const montoSoloMinimo = (ingresos: number, hijos: number) =>
+  calcularAlimentos({
+    A: ingresos,
+    OTRAS: 0,
+    B: 0,
+    n: hijos,
+    G: [],
+    HOGAR: 0,
+    ADULTOS: 1,
+    CUID: false,
+    PC: 0,
+  }).SUGERIDO;
 
-/** Muestra el monto con puntos de miles mientras se escribe ("800000" -> "800.000"). */
-const formatearMiles = (texto: string): string => {
-  const soloDigitos = texto.replace(/\D/g, "").replace(/^0+(?=\d)/, "");
-  return soloDigitos.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-};
-
-/** Por debajo de este monto casi seguro falto escribir ceros ("800" en vez de "800.000"). */
-const INGRESO_MINIMO_PLAUSIBLE = 10_000;
-
-/** Lo que da el calculo por hijo, antes de aplicar el tope. */
-const calculoPorHijoEnPesos = (hijos: number) =>
-  INGRESO_MINIMO * porcentajeMinimoLegal(hijos);
-
-/**
- * Minimo aplicable en pesos para N hijos. El tope del 50% siempre prevalece,
- * aunque el calculo por hijo de un porcentaje mayor, asi que desde dos hijos el
- * piso queda fijado en el 50% de un ingreso minimo.
- */
-const minimoEnPesos = (hijos: number) =>
-  INGRESO_MINIMO * Math.min(porcentajeMinimoLegal(hijos), TOPE_LEGAL);
-
-/**
- * Monto referencial para un sueldo y un numero de hijos: el porcentaje aplicado a
- * las rentas, nunca por debajo del minimo legal. Es la misma formula que usa el
- * boton de calcular, extraida aqui a proposito: la tabla "segun sueldo" de mas
- * abajo se genera con esta funcion, de modo que no puede contradecir a la
- * calculadora. En septiembre de 2026 ya habia pasado que la prosa afirmaba
- * minimos que el propio calculo desmentia.
- */
-const pensionReferencial = (ingresos: number, hijos: number) => {
-  const porcentaje = Math.min(porcentajeMinimoLegal(hijos), TOPE_LEGAL);
-  return Math.max(ingresos * porcentaje, INGRESO_MINIMO * porcentaje);
-};
+/** Tope del 50 % para un ingreso, sin otras pensiones. */
+const topeDe = (ingresos: number) => ingresos * CONSTANTES.PCT_TOPE;
 
 /**
  * Sueldos de la tabla "segun sueldo". Salen de las consultas reales de Search
@@ -127,22 +94,26 @@ const pensionReferencial = (ingresos: number, hijos: number) => {
  */
 const SUELDOS_TABLA = [500_000, 700_000, 800_000, 1_000_000, 1_500_000, 2_000_000];
 
-
 const faqs = [
   {
     question: "¿Cómo se saca el porcentaje de pensión alimenticia?",
     answer:
-      `El porcentaje se calcula sobre los ingresos del demandado y las necesidades del hijo. La Ley N° 14.908 fija mínimos sobre el ingreso mínimo mensual (${formatoCLP(INGRESO_MINIMO)}): 40% de un ingreso mínimo para un hijo y 30% por cada hijo cuando son dos o más. Sobre ese cálculo prevalece siempre el tope del 50%, tanto sobre el mínimo como sobre las rentas del alimentante.`,
+      `No hay un porcentaje fijo. El tribunal pondera las necesidades de los hijos y la capacidad económica de ambos padres, dentro de dos límites de la Ley N° 14.908: un mínimo (art. 3) de 40% del ingreso mínimo (${formatoCLP(INGRESO_MINIMO)}) para un hijo y 30% por cada uno cuando son dos o más, y un tope (art. 7) del 50% de las rentas de quien paga. La calculadora reparte las necesidades de los hijos según los ingresos de cada padre y después revisa ambos límites.`,
   },
   {
     question: "¿Cuánto es el porcentaje de pensión alimenticia por 2 hijos?",
     answer:
-      `Por dos hijos el cálculo da 30% de un ingreso mínimo por cada uno, es decir un 60% en total. Pero el tope del 50% siempre prevalece, así que el mínimo aplicable es ${formatoCLP(minimoEnPesos(2))} mensuales. Ese tope se mide sobre las rentas del alimentante: con un sueldo más alto la pensión sube hasta el 50% de ese sueldo.`,
+      `Con dos hijos el mínimo es 30% del ingreso mínimo por cada uno, es decir ${formatoCLP(minimoLegal(2))} en total. La pensión no puede superar el 50% de los ingresos de quien paga, así que ese mínimo solo se cumple completo si esa persona gana al menos ${formatoCLP(minimoLegal(2) / CONSTANTES.PCT_TOPE)} líquidos. Sobre el mínimo, el monto depende de las necesidades de los hijos y de los ingresos de ambos padres.`,
   },
   {
     question: "¿Cuánto es el porcentaje de pensión alimenticia por 3 hijos?",
     answer:
-      `Por tres hijos el cálculo daría 30% por cada uno, un 90% en total, pero el tope del 50% prevalece. El mínimo aplicable es ${formatoCLP(minimoEnPesos(3))} mensuales, el mismo que por dos hijos, y sobre un sueldo mayor la referencia es el 50% de ese sueldo. Ese total se reparte entre los tres hijos; los gastos extraordinarios se fijan aparte.`,
+      `Con tres hijos el mínimo es 30% del ingreso mínimo por cada uno, es decir ${formatoCLP(minimoLegal(3))} en total, y se cumple completo si quien paga gana al menos ${formatoCLP(minimoLegal(3) / CONSTANTES.PCT_TOPE)} líquidos, porque el tope es el 50% de sus ingresos. Ese total se reparte entre los tres hijos según sus necesidades; los gastos extraordinarios se fijan aparte.`,
+  },
+  {
+    question: "¿Cómo se reparten el gasto el padre y la madre?",
+    answer:
+      "Ambos padres contribuyen a la mantención de los hijos en proporción a sus facultades económicas (art. 230 del Código Civil). Se suman los gastos propios de cada hijo y la cuota de los gastos comunes del hogar que les corresponde, y se aplica a ese total la proporción de ingresos de quien paga. Si el otro progenitor ejerce el cuidado personal, el tribunal puede reconocerle ese cuidado como un aporte en especie, lo que aumenta la parte en dinero de quien paga.",
   },
   {
     question: "¿La pensión de alimentos se calcula sobre el sueldo bruto o el líquido?",
@@ -152,7 +123,7 @@ const faqs = [
   {
     question: "¿Cuánto es la pensión mínima por un hijo?",
     answer:
-      `Para un hijo el mínimo legal es el 40% de un ingreso mínimo mensual, esto es ${formatoCLP(minimoEnPesos(1))} al mes. El tribunal puede fijar un monto mayor si los ingresos del alimentante o las necesidades del hijo lo justifican.`,
+      `Para un hijo el mínimo legal es el 40% de un ingreso mínimo mensual, esto es ${formatoCLP(minimoLegal(1))} al mes. El tribunal puede fijar un monto mayor si las necesidades del hijo o los ingresos de quien paga lo justifican, o rebajarlo si esa persona acredita que no tiene medios.`,
   },
   {
     question: "¿Qué ingresos se consideran para el cálculo?",
@@ -192,10 +163,10 @@ const faqSchema = {
 const articleJsonLd = buildArticleJsonLd({
   headline: "Calculadora de pensión de alimentos en Chile",
   description:
-    "Cómo se calcula la pensión de alimentos en Chile: porcentajes por número de hijos, mínimos legales, tope del 50 %, qué ingresos se consideran y qué incluye.",
+    "Cómo se calcula la pensión de alimentos en Chile: mínimo legal por número de hijos, tope del 50 %, reparto de necesidades entre ambos padres, qué ingresos se consideran y qué incluye.",
   path: "/calculadora-pension",
   datePublished: "2025-12-05",
-  dateModified: "2026-09-21",
+  dateModified: "2026-12-14",
 });
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
@@ -204,14 +175,12 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
 ]);
 
 const CalculadoraPension = () => {
-  const [hijosInput, setHijosInput] = useState<string>("1");
-  /** Valor normalizado (1-10) que usa todo lo que no es el propio input. */
-  const cantidadHijos = Math.min(Math.max(parseInt(hijosInput) || 1, 1), 10);
-
-  const [ingresosPadre, setIngresosPadre] = useState<string>("");
   const [esPensionado, setEsPensionado] = useState<string>("no");
   const [tieneIngresoExtra, setTieneIngresoExtra] = useState<string>("no");
-  const [resultado, setResultado] = useState<number | null>(null);
+  const [calculo, setCalculo] = useState<CalculoMostrado | null>(null);
+  /** Monto sugerido que muestran el modal y el asistente. */
+  const resultado = calculo ? calculo.resultado.SUGERIDO : null;
+  const cantidadHijos = calculo ? calculo.alimentarios : 1;
   const [showModal, setShowModal] = useState(false);
   const [showPensionadoWarning, setShowPensionadoWarning] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -229,51 +198,35 @@ const CalculadoraPension = () => {
   const pageDescription =
     "Calcula gratis la pensión de alimentos en Chile 2026 según tu sueldo y el número de hijos. Resultado al instante con los porcentajes de la Ley N° 14.908.";
 
-  const calcularPension = () => {
-    // Verificar si es pensionado sin ingresos extra
+  /** Caso especial: demandado pensionado sin otros ingresos requiere abogado. */
+  const puedeCalcular = () => {
     if (esPensionado === "si" && tieneIngresoExtra === "no") {
       setShowPensionadoWarning(true);
-      setResultado(null);
-      return;
+      setCalculo(null);
+      return false;
     }
+    return true;
+  };
 
-    const ingresos = parseMontoCLP(ingresosPadre);
-    if (isNaN(ingresos) || ingresos <= 0) {
-      toast({
-        title: "Error",
-        description: "Por favor ingresa un monto válido de ingresos",
-        variant: "destructive",
-      });
-      return;
-    }
-    if (ingresos < INGRESO_MINIMO_PLAUSIBLE) {
-      toast({
-        title: "Revisa el monto",
-        description: `Ingresaste ${formatoCLP(ingresos)}. Escribe el sueldo mensual completo, por ejemplo 800.000.`,
-        variant: "destructive",
-      });
-      return;
-    }
-
-    const porcentajeFinal = Math.min(porcentajeMinimoLegal(cantidadHijos), TOPE_LEGAL);
-
-    const pensionCalculada = ingresos * porcentajeFinal;
-    const pensionMinima = INGRESO_MINIMO * porcentajeFinal;
-
-    // La pensión no puede ser menor al porcentaje del ingreso mínimo. Misma
-    // fórmula que `pensionReferencial`, que alimenta la tabla según sueldo.
-    const pensionFinal = pensionReferencial(ingresos, cantidadHijos);
-
-    setResultado(pensionFinal);
-    setShowModal(true);
-
+  const alMostrarCalculo = (nuevo: CalculoMostrado) => {
+    setCalculo(nuevo);
     registrarCalculo({
-      hijos: cantidadHijos,
-      tramoIngreso: tramoIngreso(ingresos),
-      tramoResultado: tramoMonto(pensionFinal),
-      aplicaMinimoLegal: pensionMinima > pensionCalculada,
+      hijos: nuevo.alimentarios,
+      tramoIngreso: tramoIngreso(nuevo.ingresoAlimentante),
+      tramoResultado: tramoMonto(nuevo.resultado.SUGERIDO),
+      // Rige el minimo legal en vez del calculo por necesidades.
+      aplicaMinimoLegal: nuevo.resultado.CARGA < nuevo.resultado.MINIMO,
       esPensionado: esPensionado === "si",
     });
+  };
+
+  /** "Quiero que revisen mi caso": abre el modal con el monto ya calculado. */
+  const alConsultar = (monto: number, hijos: number) => {
+    setCalculo((previo) =>
+      previo ? { ...previo, alimentarios: hijos } : previo,
+    );
+    setShowModal(true);
+    registrarEvento("revision_solicitada", { hijos: String(hijos) });
   };
 
   const handleWizardSubmit = async (data: WizardData) => {
@@ -359,17 +312,18 @@ const CalculadoraPension = () => {
               {pageH1}
             </h1>
             <p className="text-muted-foreground max-w-2xl mx-auto mb-4">
-              Calcula gratis cuánto corresponde según tu sueldo y el número de hijos,
-              con los porcentajes y el tope que fija la Ley N° 14.908.
+              Calcula gratis cuánto corresponde según el ingreso de quien paga y el número de
+              hijos, con el mínimo y el tope que fija la Ley N° 14.908. Si agregas los gastos
+              de los hijos, el cálculo se ajusta a sus necesidades.
             </p>
             <div className="flex justify-center">
-              <AuthorByline updatedAt="21 de septiembre de 2026" />
+              <AuthorByline updatedAt="14 de diciembre de 2026" />
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Calculator Section - More compact and App-like */}
+      {/* Calculadora: ingreso y numero de hijos bastan; los gastos afinan el calculo */}
       <section className="pb-12">
         <div className="container mx-auto px-4">
           <motion.div
@@ -378,117 +332,61 @@ const CalculadoraPension = () => {
             transition={{ duration: 0.4, delay: 0.1 }}
             className="max-w-xl mx-auto"
           >
-            <div className="bg-card rounded-[2.5rem] shadow-2xl border border-border/50 p-6 md:p-10 space-y-8">
-              {/* Cantidad de hijos - Numeric selector style */}
-              <div className="space-y-4">
-                <div className="flex justify-between items-end">
-                  <Label htmlFor="hijos" className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                    Número de Hijos
-                  </Label>
-                  <span className="text-2xl font-bold text-primary">{cantidadHijos}</span>
-                </div>
-                <Input
-                  id="hijos"
-                  type="number"
-                  min={1}
-                  max={10}
-                  value={hijosInput}
-                  onChange={(e) => {
-                    // Permite borrar y escribir libremente
-                    setHijosInput(e.target.value);
-                  }}
-                  onBlur={() => {
-                    // Al salir del campo se escribe el valor ya normalizado
-                    setHijosInput(String(cantidadHijos));
-                  }}
-                  className="h-14 text-xl font-medium rounded-2xl bg-muted/30 border-none focus-visible:ring-2 focus-visible:ring-primary"
-                />
-              </div>
-
-              {/* Ingresos - More prominent */}
-              <div className="space-y-4">
-                <Label htmlFor="ingresos" className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                  Ingresos Mensuales Líquidos
-                </Label>
-                <div className="relative group">
-                  <span className="absolute left-5 top-1/2 -translate-y-1/2 text-2xl font-medium text-muted-foreground group-focus-within:text-primary transition-colors">
-                    $
-                  </span>
-                  <Input
-                    id="ingresos"
-                    type="text"
-                    inputMode="numeric"
-                    autoComplete="off"
-                    placeholder="800.000"
-                    value={ingresosPadre}
-                    onChange={(e) => setIngresosPadre(formatearMiles(e.target.value))}
-                    className="pl-12 h-16 text-2xl font-bold rounded-2xl bg-muted/30 border-none focus-visible:ring-2 focus-visible:ring-primary transition-all"
-                  />
-                </div>
-              </div>
-
-              {/* Es pensionado - Fixed Interaction */}
-              <div className="space-y-4">
-                <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/20">
-                  <Label className="text-sm font-medium">¿El demandado es pensionado?</Label>
-                  <RadioGroup
-                    value={esPensionado}
-                    onValueChange={setEsPensionado}
-                    className="flex bg-background p-1 rounded-xl border border-border"
-                  >
-                    <div className={`flex items-center px-4 py-1.5 rounded-lg transition-all ${esPensionado === "no" ? "bg-primary text-primary-foreground shadow-sm" : "hover:bg-muted"}`}>
-                      <RadioGroupItem value="no" id="no-pensionado" className="sr-only" />
-                      <Label htmlFor="no-pensionado" className="text-sm font-bold cursor-pointer">No</Label>
-                    </div>
-                    <div className={`flex items-center px-4 py-1.5 rounded-lg transition-all ${esPensionado === "si" ? "bg-primary text-primary-foreground shadow-sm" : "hover:bg-muted"}`}>
-                      <RadioGroupItem value="si" id="si-pensionado" className="sr-only" />
-                      <Label htmlFor="si-pensionado" className="text-sm font-bold cursor-pointer">Sí</Label>
-                    </div>
-                  </RadioGroup>
-                </div>
-
-                {/* Ingreso extra - Restored Logic */}
-                <AnimatePresence>
-                  {esPensionado === "si" && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      className="p-4 rounded-2xl bg-amber-50 border border-amber-100 space-y-4"
+            <CalculadoraAlimentosForm
+              onCalculo={alMostrarCalculo}
+              onConsultar={alConsultar}
+              puedeCalcular={puedeCalcular}
+              antesDelBoton={
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/20">
+                    <Label className="text-sm font-medium">¿El demandado es pensionado?</Label>
+                    <RadioGroup
+                      value={esPensionado}
+                      onValueChange={setEsPensionado}
+                      className="flex bg-background p-1 rounded-xl border border-border"
                     >
-                      <Label className="text-sm font-semibold text-amber-900">
-                        ¿Tiene ingresos adicionales además de la pensión?
-                      </Label>
-                      <RadioGroup
-                        value={tieneIngresoExtra}
-                        onValueChange={setTieneIngresoExtra}
-                        className="flex gap-2"
+                      <div className={`flex items-center px-4 py-1.5 rounded-lg transition-all ${esPensionado === "no" ? "bg-primary text-primary-foreground shadow-sm" : "hover:bg-muted"}`}>
+                        <RadioGroupItem value="no" id="no-pensionado" className="sr-only" />
+                        <Label htmlFor="no-pensionado" className="text-sm font-bold cursor-pointer">No</Label>
+                      </div>
+                      <div className={`flex items-center px-4 py-1.5 rounded-lg transition-all ${esPensionado === "si" ? "bg-primary text-primary-foreground shadow-sm" : "hover:bg-muted"}`}>
+                        <RadioGroupItem value="si" id="si-pensionado" className="sr-only" />
+                        <Label htmlFor="si-pensionado" className="text-sm font-bold cursor-pointer">Sí</Label>
+                      </div>
+                    </RadioGroup>
+                  </div>
+
+                  <AnimatePresence>
+                    {esPensionado === "si" && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        className="p-4 rounded-2xl bg-amber-50 border border-amber-100 space-y-4"
                       >
-                        <div className={`flex-1 flex items-center justify-center p-3 rounded-xl border transition-all cursor-pointer ${tieneIngresoExtra === "si" ? "bg-amber-600 text-white border-amber-600" : "bg-white border-amber-200 text-amber-900"}`}>
-                          <RadioGroupItem value="si" id="si-extra" className="sr-only" />
-                          <Label htmlFor="si-extra" className="font-bold cursor-pointer text-sm">Sí, tiene otros</Label>
-                        </div>
-                        <div className={`flex-1 flex items-center justify-center p-3 rounded-xl border transition-all cursor-pointer ${tieneIngresoExtra === "no" ? "bg-amber-600 text-white border-amber-600" : "bg-white border-amber-200 text-amber-900"}`}>
-                          <RadioGroupItem value="no" id="no-extra" className="sr-only" />
-                          <Label htmlFor="no-extra" className="font-bold cursor-pointer text-sm">No, solo pensión</Label>
-                        </div>
-                      </RadioGroup>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              {/* Botón calcular - Primary action */}
-              <Button
-                onClick={calcularPension}
-                className="w-full h-16 text-xl font-bold rounded-2xl shadow-lg shadow-primary/20 hover:shadow-primary/30 active:scale-[0.98] transition-all"
-                size="lg"
-              >
-                <Calculator className="w-6 h-6 mr-3" />
-                Ver mi cálculo ahora
-              </Button>
-
-            </div>
+                        <Label className="text-sm font-semibold text-amber-900">
+                          ¿Tiene ingresos adicionales además de la pensión?
+                        </Label>
+                        <RadioGroup
+                          value={tieneIngresoExtra}
+                          onValueChange={setTieneIngresoExtra}
+                          className="flex gap-2"
+                        >
+                          <div className={`flex-1 flex items-center justify-center p-3 rounded-xl border transition-all cursor-pointer ${tieneIngresoExtra === "si" ? "bg-amber-600 text-white border-amber-600" : "bg-white border-amber-200 text-amber-900"}`}>
+                            <RadioGroupItem value="si" id="si-extra" className="sr-only" />
+                            <Label htmlFor="si-extra" className="font-bold cursor-pointer text-sm">Sí, tiene otros</Label>
+                          </div>
+                          <div className={`flex-1 flex items-center justify-center p-3 rounded-xl border transition-all cursor-pointer ${tieneIngresoExtra === "no" ? "bg-amber-600 text-white border-amber-600" : "bg-white border-amber-200 text-amber-900"}`}>
+                            <RadioGroupItem value="no" id="no-extra" className="sr-only" />
+                            <Label htmlFor="no-extra" className="font-bold cursor-pointer text-sm">No, solo pensión</Label>
+                          </div>
+                        </RadioGroup>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              }
+            />
           </motion.div>
         </div>
       </section>
@@ -511,6 +409,11 @@ const CalculadoraPension = () => {
             <li>
               <a href="#como-se-calcula" className="text-primary hover:underline">
                 Cómo se calcula
+              </a>
+            </li>
+            <li>
+              <a href="#metodo-de-calculo" className="text-primary hover:underline">
+                Paso a paso del cálculo
               </a>
             </li>
             <li>
@@ -557,8 +460,11 @@ const CalculadoraPension = () => {
               Ley N° 14.908
             </a>{" "}
             no entrega una fórmula cerrada, pero sí un piso y un techo que el tribunal
-            debe respetar. Esta calculadora aplica esos dos límites. El detalle del
-            procedimiento, los requisitos y la jurisprudencia están en la{" "}
+            debe respetar: un mínimo presunto (art. 3) y un tope del 50 % de las rentas de
+            quien paga (art. 7). La calculadora aplica esos dos límites y, si le entregas
+            los gastos de los hijos, calcula además cuánto de esas necesidades le
+            corresponde a cada padre. El detalle del procedimiento, los requisitos y la
+            jurisprudencia están en la{" "}
             <Link
               to="/guias/pension-de-alimentos"
               className="text-primary hover:underline"
@@ -569,15 +475,61 @@ const CalculadoraPension = () => {
           </p>
         </div>
 
+        <div id="metodo-de-calculo" className="space-y-4 scroll-mt-24">
+          <h2 className="text-2xl md:text-3xl font-bold">
+            Paso a paso: cómo llega la calculadora al monto
+          </h2>
+          <ol className="list-decimal ml-5 space-y-2 text-muted-foreground">
+            <li>
+              <strong className="text-foreground">Necesidad de los hijos.</strong> Suma el
+              gasto propio de cada hijo (colegio, salud, alimentación, vestuario,
+              movilización) y la cuota de los gastos comunes del hogar que les
+              corresponde: arriendo o dividendo, luz, agua, gas e internet divididos por
+              todas las personas que viven en él.
+            </li>
+            <li>
+              <strong className="text-foreground">Proporción de ingresos.</strong> Divide
+              el ingreso líquido de quien paga por la suma de los ingresos de ambos padres
+              y aplica esa proporción a la necesidad total (art. 230 del Código Civil).
+            </li>
+            <li>
+              <strong className="text-foreground">Cuidado personal (opcional).</strong> Si
+              lo consideras un aporte, el valor que le asignes se descuenta de la parte en
+              dinero del padre que cuida y la diferencia pasa a quien paga. La ley no fija
+              ese porcentaje: lo pondera cada tribunal.
+            </li>
+            <li>
+              <strong className="text-foreground">Mínimo del art. 3.</strong> Si el
+              resultado queda bajo el mínimo presunto, se propone el mínimo.
+            </li>
+            <li>
+              <strong className="text-foreground">Tope del art. 7.</strong> Si supera el
+              50 % de los ingresos de quien paga, descontadas las otras pensiones que ya
+              paga, se ajusta al tope.
+            </li>
+            <li>
+              <strong className="text-foreground">Reparto por hijo.</strong> El monto se
+              distribuye en proporción a la necesidad de cada hijo.
+            </li>
+          </ol>
+          <p className="text-sm text-muted-foreground">
+            Sin gastos ingresados, el resultado es el mínimo legal acotado por el tope. Para
+            fundar una demanda o una propuesta de acuerdo, los gastos deben acreditarse con
+            boletas, contratos de colegio o arriendo y cuentas: sin respaldo, el tribunal
+            tiende a acercarse al mínimo.
+          </p>
+        </div>
+
         <div id="porcentaje-por-hijos" className="space-y-4 scroll-mt-24">
           <h2 className="text-2xl md:text-3xl font-bold">
             Porcentaje de pensión alimenticia por 1, 2 o 3 hijos
           </h2>
           <p className="text-muted-foreground leading-relaxed">
             El mínimo legal se mide sobre el ingreso mínimo mensual, hoy{" "}
-            {formatoCLP(INGRESO_MINIMO)}. Sobre ese piso el monto sube según los ingresos
-            reales del alimentante, siempre con el límite del 50 %, que prevalece en
-            cualquier caso.
+            {formatoCLP(INGRESO_MINIMO)}: 40 % para un hijo y 30 % por cada hijo cuando son
+            dos o más. Sobre ese piso el monto sube según las necesidades de los hijos y
+            los ingresos de ambos padres, siempre con el límite del 50 % de las rentas de
+            quien paga.
           </p>
           <div className="overflow-x-auto">
             <table className="w-full text-sm border border-border rounded-xl overflow-hidden">
@@ -590,10 +542,13 @@ const CalculadoraPension = () => {
                     Número de hijos
                   </th>
                   <th scope="col" className="text-left p-3 font-semibold">
-                    Cálculo por hijo
+                    Mínimo por hijo
                   </th>
                   <th scope="col" className="text-left p-3 font-semibold">
-                    Mínimo aplicable
+                    Mínimo total
+                  </th>
+                  <th scope="col" className="text-left p-3 font-semibold">
+                    Ingreso necesario para cumplirlo completo
                   </th>
                 </tr>
               </thead>
@@ -604,20 +559,14 @@ const CalculadoraPension = () => {
                       {hijos} {hijos === 1 ? "hijo" : "hijos"}
                     </td>
                     <td className="p-3 text-muted-foreground">
-                      {Math.round(porcentajeMinimoLegal(hijos) * 100)} % de un ingreso mínimo
-                      {porcentajeMinimoLegal(hijos) > TOPE_LEGAL && (
-                        <span className="block text-xs">
-                          {formatoCLP(calculoPorHijoEnPesos(hijos))}, sobre el tope
-                        </span>
-                      )}
+                      {formatoCLP(minimoLegal(hijos) / hijos)}{" "}
+                      <span className="text-xs">
+                        ({hijos === 1 ? "40" : "30"} % del ingreso mínimo)
+                      </span>
                     </td>
-                    <td className="p-3 font-medium">
-                      {formatoCLP(minimoEnPesos(hijos))}
-                      {porcentajeMinimoLegal(hijos) > TOPE_LEGAL && (
-                        <span className="block text-xs font-normal text-muted-foreground">
-                          tope del 50 %
-                        </span>
-                      )}
+                    <td className="p-3 font-medium">{formatoCLP(minimoLegal(hijos))}</td>
+                    <td className="p-3 text-muted-foreground">
+                      {formatoCLP(minimoLegal(hijos) / CONSTANTES.PCT_TOPE)}
                     </td>
                   </tr>
                 ))}
@@ -625,12 +574,11 @@ const CalculadoraPension = () => {
             </table>
           </div>
           <p className="text-sm text-muted-foreground">
-            El tope del 50 % siempre prevalece, aunque el cálculo por hijo dé un
-            porcentaje mayor. Por eso desde dos hijos el mínimo se detiene en{" "}
-            {formatoCLP(minimoEnPesos(2))}: sumar hijos no baja ese piso, pero tampoco lo
-            sube. Son montos mínimos, no esperables: el tope se mide sobre las rentas de
-            quien paga, así que con un sueldo más alto la pensión sube hasta el 50 % de
-            ese sueldo.
+            La última columna sale del tope: como la pensión no puede pasar del 50 % de los
+            ingresos de quien paga, el mínimo solo cabe completo si esa persona gana al
+            menos el doble. Si gana menos, el mínimo y el tope entran en conflicto: el
+            tribunal decide, y puede rebajar el mínimo si se acredita que no hay medios
+            para pagarlo.
           </p>
 
           <div className="space-y-4">
@@ -638,12 +586,10 @@ const CalculadoraPension = () => {
               Porcentaje de pensión alimenticia por 1 hijo
             </h3>
             <p className="text-muted-foreground leading-relaxed">
-              Por un hijo el mínimo legal es el{" "}
-              {Math.round(porcentajeMinimoLegal(1) * 100)} % de un ingreso mínimo
-              mensual, hoy {formatoCLP(minimoEnPesos(1))}. Sobre ese piso la referencia
-              es el 40 % de las rentas de quien paga: con un sueldo de{" "}
-              {formatoCLP(800000)} son {formatoCLP(pensionReferencial(800000, 1))} al
-              mes. Con un solo hijo el tope del 50 % no llega a aplicarse.
+              Por un hijo el mínimo legal es el 40 % de un ingreso mínimo mensual, hoy{" "}
+              {formatoCLP(minimoLegal(1))}. Con un sueldo líquido de {formatoCLP(800000)} el
+              tope del 50 % es {formatoCLP(topeDe(800000))}, así que el mínimo se aplica
+              completo; sobre él, el monto depende de las necesidades del hijo.
             </p>
           </div>
 
@@ -652,11 +598,10 @@ const CalculadoraPension = () => {
               Porcentaje de pensión alimenticia por 2 hijos
             </h3>
             <p className="text-muted-foreground leading-relaxed">
-              Por dos hijos el cálculo da 30 % por cada uno, es decir un 60 %. Ese 60 %
-              está sobre el tope legal, así que lo aplicable es el 50 %: el mínimo queda
-              en {formatoCLP(minimoEnPesos(2))} mensuales en total —no por hijo— y con un
-              sueldo de {formatoCLP(800000)} la referencia sube a{" "}
-              {formatoCLP(pensionReferencial(800000, 2))}.
+              Por dos hijos el mínimo es 30 % del ingreso mínimo por cada uno:{" "}
+              {formatoCLP(minimoLegal(2) / 2)} cada uno y {formatoCLP(minimoLegal(2))} en
+              total. Con un sueldo líquido de {formatoCLP(800000)} el tope es{" "}
+              {formatoCLP(topeDe(800000))}, por lo que el mínimo cabe completo.
             </p>
           </div>
 
@@ -665,12 +610,12 @@ const CalculadoraPension = () => {
               Porcentaje de pensión alimenticia por 3 hijos
             </h3>
             <p className="text-muted-foreground leading-relaxed">
-              Por tres hijos el cálculo daría un 90 %, muy por encima del tope. El
-              resultado es el mismo que por dos: {formatoCLP(minimoEnPesos(3))} de mínimo
-              y un 50 % de las rentas como referencia. No es un error de la calculadora:
-              desde el segundo hijo el tope ya está alcanzado y sumar hijos no mueve el
-              total. Lo que sí cambia es cómo se reparte ese monto y el peso de los
-              gastos extraordinarios, que se fijan aparte.
+              Por tres hijos el mínimo es 30 % por cada uno, es decir{" "}
+              {formatoCLP(minimoLegal(3))} en total. Para que ese mínimo quepa bajo el tope
+              se necesitan ingresos líquidos de al menos{" "}
+              {formatoCLP(minimoLegal(3) / CONSTANTES.PCT_TOPE)}; con un sueldo de{" "}
+              {formatoCLP(800000)} el tope es {formatoCLP(topeDe(800000))} y queda bajo el
+              mínimo. Los gastos extraordinarios se fijan aparte.
             </p>
           </div>
         </div>
@@ -680,9 +625,11 @@ const CalculadoraPension = () => {
             Pensión de alimentos según sueldo: tabla 2026
           </h2>
           <p className="text-muted-foreground leading-relaxed">
-            La tabla aplica el mismo cálculo que la calculadora de arriba: el porcentaje
-            sobre las rentas, nunca por debajo del mínimo legal. Son montos referenciales
-            sobre el sueldo líquido total.
+            La tabla aplica el mismo cálculo que la calculadora de arriba cuando solo se
+            conocen el sueldo y el número de hijos: el mínimo legal, nunca por sobre el
+            tope del 50 % del sueldo. Es el piso: con los gastos reales de los hijos el
+            monto puede ser mayor. Los valores son referenciales y se calculan sobre el
+            sueldo líquido.
           </p>
           <div className="overflow-x-auto">
             <table className="w-full text-sm border border-border rounded-xl overflow-hidden">
@@ -695,13 +642,16 @@ const CalculadoraPension = () => {
                     Sueldo mensual
                   </th>
                   <th scope="col" className="text-left p-3 font-semibold">
+                    Tope (50 %)
+                  </th>
+                  <th scope="col" className="text-left p-3 font-semibold">
                     1 hijo
                   </th>
                   <th scope="col" className="text-left p-3 font-semibold">
                     2 hijos
                   </th>
                   <th scope="col" className="text-left p-3 font-semibold">
-                    3 o más hijos
+                    3 hijos
                   </th>
                 </tr>
               </thead>
@@ -711,9 +661,10 @@ const CalculadoraPension = () => {
                     <th scope="row" className="text-left p-3 font-medium">
                       {formatoCLP(sueldo)}
                     </th>
+                    <td className="p-3 text-muted-foreground">{formatoCLP(topeDe(sueldo))}</td>
                     {[1, 2, 3].map((hijos) => (
                       <td key={hijos} className="p-3 text-muted-foreground">
-                        {formatoCLP(pensionReferencial(sueldo, hijos))}
+                        {formatoCLP(montoSoloMinimo(sueldo, hijos))}
                       </td>
                     ))}
                   </tr>
@@ -722,12 +673,12 @@ const CalculadoraPension = () => {
             </table>
           </div>
           <p className="text-sm text-muted-foreground">
-            Las columnas de 2 y 3 hijos coinciden porque ambas llegan al tope del 50 %.
-            Con un sueldo bajo el ingreso mínimo ({formatoCLP(INGRESO_MINIMO)}) el
-            resultado no baja del piso legal: {formatoCLP(minimoEnPesos(1))} por un hijo y{" "}
-            {formatoCLP(minimoEnPesos(2))} desde dos. Si quien debe pagar no tiene trabajo
-            formal, el tribunal igual puede fijar pensión estimando su capacidad
-            económica; ese escenario está explicado en la{" "}
+            Cuando el mínimo de la tabla es mayor que el tope, la celda muestra el tope: es
+            el caso en que el mínimo legal ({formatoCLP(minimoLegal(1))} por un hijo,{" "}
+            {formatoCLP(minimoLegal(2))} por dos) supera el 50 % del sueldo y el tribunal
+            debe decidir. Si quien debe pagar no tiene trabajo formal, el tribunal igual
+            puede fijar pensión estimando su capacidad económica; ese escenario está
+            explicado en la{" "}
             <Link
               to="/guias/pension-de-alimentos"
               className="text-primary hover:underline"
@@ -918,9 +869,7 @@ const CalculadoraPension = () => {
         tema="calculadora"
         montoCalculado={resultado ?? undefined}
         cantidadHijos={resultado !== null ? cantidadHijos : undefined}
-        ingresoMensual={
-          resultado !== null ? Number(ingresosPadre) || undefined : undefined
-        }
+        ingresoMensual={calculo ? calculo.ingresoAlimentante : undefined}
       />
 
       <div className="mt-4 text-center mb-8">
