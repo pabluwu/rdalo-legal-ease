@@ -87,7 +87,7 @@ const articleJsonLd = buildArticleJsonLd({
     "Guía sobre pensión de alimentos en Chile: naturaleza jurídica, marco legal, requisitos, cálculo, incumplimiento, aumento y relación con visitas.",
   path: "/guias/pension-de-alimentos",
   datePublished: "2026-01-09",
-  dateModified: "2026-09-21",
+  dateModified: "2026-12-14",
 });
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
@@ -141,7 +141,7 @@ const PensionAlimentosIndex = () => {
                 marco legal, requisitos, procedimiento, cálculo, incumplimiento y su relación con
                 el derecho de visitas.
               </p>
-              <AuthorByline updatedAt="21 de septiembre de 2026" />
+              <AuthorByline updatedAt="14 de diciembre de 2026" />
             </div>
           </div>
         </header>
