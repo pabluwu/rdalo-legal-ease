@@ -431,17 +431,16 @@ const CalculadoraAlimentosForm = ({
         <div role="status" aria-live="polite" className="space-y-5 pt-2">
           <div className="rounded-2xl bg-primary/5 border border-primary/20 p-6 text-center">
             <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              Monto sugerido al mes
+              {conGastos ? "Monto sugerido al mes" : "Mínimo legal por hijo al mes"}
             </p>
             <p className="text-4xl md:text-5xl font-extrabold text-primary my-2">
-              {formatoCLP(resultado.SUGERIDO)}
+              {formatoCLP(conGastos ? resultado.SUGERIDO : resultado.MINIMO_POR_HIJO)}
             </p>
-            <p className="text-sm text-muted-foreground">
-              {resultado.PCT_INGRESO !== null && (
-                <>{formatoPorcentaje(resultado.PCT_INGRESO)} del ingreso · </>
-              )}
-              {formatoCLP(resultado.PROMEDIO)} por hijo en promedio
-            </p>
+            {!conGastos && (
+              <p className="text-sm text-muted-foreground">
+                Detalle del cálculo más abajo
+              </p>
+            )}
           </div>
 
           {!conGastos && (
@@ -465,6 +464,17 @@ const CalculadoraAlimentosForm = ({
           ))}
 
           <dl className="grid grid-cols-2 gap-3 text-sm">
+            <div className="rounded-xl bg-muted/30 p-3 col-span-2">
+              <dt className="text-muted-foreground">
+                Monto sugerido total al mes
+                {resultado.PCT_INGRESO !== null &&
+                  ` (${formatoPorcentaje(resultado.PCT_INGRESO)} del ingreso)`}
+              </dt>
+              <dd className="font-semibold">
+                {formatoCLP(resultado.SUGERIDO)} · {formatoCLP(resultado.PROMEDIO)} por hijo en
+                promedio
+              </dd>
+            </div>
             <div className="rounded-xl bg-muted/30 p-3">
               <dt className="text-muted-foreground">Mínimo legal</dt>
               <dd className="font-semibold">{formatoCLP(resultado.MINIMO)}</dd>
