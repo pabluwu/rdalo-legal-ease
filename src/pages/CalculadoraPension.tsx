@@ -195,7 +195,7 @@ const CalculadoraPension = () => {
   const pageH1 = "Calculadora de pensión de alimentos en Chile";
 
   const pageDescription =
-    "Calcula gratis la pensión de alimentos en Chile 2026 según tu sueldo y el número de hijos. Resultado al instante con los porcentajes de la Ley N° 14.908.";
+    "Calcula gratis la pensión de alimentos en Chile 2026 según tu sueldo y el número de hijos. Resultado al instante con el mínimo y el tope de la Ley N° 14.908.";
 
   /** Caso especial: demandado pensionado sin otros ingresos requiere abogado. */
   const puedeCalcular = () => {

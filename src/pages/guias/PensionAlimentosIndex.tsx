@@ -45,7 +45,7 @@ const faqs = [
     id: "calculo-pension",
     question: "¿Cómo se calcula la pensión de alimentos?",
     answer:
-      "Se determina con criterios de equidad y proporcionalidad, considerando mínimos legales (40% del ingreso mínimo para un hijo y 30% por hijo si son dos o más), un límite máximo del 50% de la renta líquida y criterios judiciales como proporcionalidad, cuidado personal y gastos extraordinarios.",
+      "Se determina según las necesidades de los hijos y las facultades económicas de ambos padres, dentro de dos límites de la Ley 14.908: un mínimo presunto (40% del ingreso mínimo para un hijo y 30% por cada uno si son dos o más) y un tope del 50% de las rentas de quien paga, que se mide sumando todas las pensiones que ya paga. El cuidado personal puede reconocerse como un aporte del padre que cuida, y los gastos extraordinarios suelen fijarse aparte.",
   },
   {
     id: "incumplimiento",
@@ -342,22 +342,31 @@ const PensionAlimentosIndex = () => {
                 6. Determinación y cálculo de la pensión de alimentos
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                El cálculo no se basa únicamente en porcentajes, sino en criterios de equidad y
-                proporcionalidad.
+                El cálculo no se basa únicamente en porcentajes, sino en las necesidades de los
+                hijos y en las facultades económicas de quien paga, dentro de un mínimo y un
+                tope que fija la ley.
               </p>
               <div className="space-y-4">
                 <div>
-                  <h3 className="text-lg font-semibold text-foreground">6.1 Mínimos legales</h3>
+                  <h3 className="text-lg font-semibold text-foreground">6.1 Mínimo presunto</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    La ley utiliza el Ingreso Mínimo Mensual como referencia: 40% para un hijo y 30%
-                    por hijo si son dos o más.
+                    El artículo 3 de la Ley 14.908 presume que quien debe pagar tiene medios para
+                    hacerlo. Con un hijo menor, la pensión no puede ser inferior al 40% del ingreso
+                    mínimo remuneracional; con dos o más, al 30% por cada uno. El juez puede
+                    rebajar ese monto si quien paga acredita que no tiene medios. El mínimo se
+                    aplica a hijos menores de edad: para mayores de 18 que estudian, el tribunal
+                    decide sin ese piso.
                   </p>
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold text-foreground">6.2 Límite máximo</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    La pensión no puede exceder el 50% de la renta líquida del alimentante, salvo
-                    situaciones excepcionales.
+                    El artículo 7 de la misma ley impide fijar una pensión que exceda el 50% de las
+                    rentas de quien paga. La Corte Suprema calcula ese tope sumando todas las
+                    pensiones que esa persona paga, incluidas las fijadas a favor de otros hijos.
+                    Si el mínimo presunto supera el 50% de los ingresos, los dos límites entran en
+                    conflicto: los tribunales suelen respetar el tope y aplicar la rebaja del
+                    artículo 3 por falta de medios, si se acredita.
                   </p>
                 </div>
                 <div>
@@ -365,12 +374,24 @@ const PensionAlimentosIndex = () => {
                     6.3 Criterios utilizados por el juez
                   </h3>
                   <ul className="list-disc list-outside ml-5 text-muted-foreground space-y-1">
-                    <li>proporcionalidad de ingresos</li>
-                    <li>cuidado personal del menor</li>
+                    <li>
+                      necesidades del alimentario y facultades del alimentante (artículos 323 y
+                      329 del Código Civil)
+                    </li>
+                    <li>
+                      contribución de ambos padres en proporción a sus facultades económicas
+                      (artículo 230 del Código Civil)
+                    </li>
+                    <li>
+                      cuidado personal del menor, que suele reconocerse como aporte en especie
+                      del padre que lo ejerce; la ley no fija su valor y cada tribunal lo pondera
+                    </li>
                     <li>gastos extraordinarios</li>
                   </ul>
                   <p className="text-muted-foreground leading-relaxed mt-4">
-                    El monto suele fijarse en UTM para mantener su valor real.
+                    El monto suele fijarse en UTM o con reajuste para mantener su valor real. Los
+                    gastos deben acreditarse con boletas, contratos de colegio o arriendo y
+                    cuentas: sin respaldo, el tribunal tiende a acercarse al mínimo.
                   </p>
                 </div>
               </div>
@@ -379,7 +400,11 @@ const PensionAlimentosIndex = () => {
                 <Link to="/calculadora-pension" className="text-primary hover:underline">
                   calculadora de pensión de alimentos
                 </Link>{" "}
-                para estimar un monto de referencia según tu caso.
+                para estimar un monto de referencia según tu caso; explica el{" "}
+                <Link to="/calculadora-pension#metodo-de-calculo" className="text-primary hover:underline">
+                  paso a paso del cálculo
+                </Link>
+                .
               </p>
             </section>
 
