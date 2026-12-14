@@ -122,6 +122,7 @@ Conclusión: de las 11 URLs del sitemap faltan por indexar en Google solo `/guia
 
 **Acciones derivadas**
 - [x] Indexación solicitada el 14-dic en Search Console para `/quienes-somos` y `/guias/visitas-y-cuidado-personal`. Google no detectaba ninguna página de referencia para `/quienes-somos` (solo el sitemap), y la guía de visitas solo aparece enlazada desde `/guias/medidas-de-proteccion/marco-teorico`.
-- [ ] Reforzar el enlace interno a ambas (p. ej. `/quienes-somos` desde la home y el footer; la guía de visitas desde `/guias` y la home). Revisar el estado el 21-dic.
-- [ ] Desactivar Email Obfuscation en Cloudflare (elimina el 404).
+- [x] Enlaces internos revisados el 14-dic: no hacen falta más. `/quienes-somos` está en la navbar, el footer y el home; la guía de visitas, en el footer, el FAQ, `/guias` y varias guías. Que Google no detecte una página de referencia se debe a que aún no las ha rastreado. Revisar el estado el 21-dic.
+- [x] Cloudflare Web Analytics desactivado (comprobado en producción el 14-dic: sin `cloudflareinsights`).
+- [ ] Desactivar Email Obfuscation en Cloudflare (elimina el 404). Sigue activo el 14-dic: la home tiene 6 enlaces `/cdn-cgi/l/email-protection`.
 - [ ] Opcional: bloquear `api*.acuerdalo.cl` a los buscadores (`X-Robots-Tag: noindex`) para que dejen de aparecer en el informe.
