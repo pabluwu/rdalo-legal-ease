@@ -39,9 +39,8 @@ import { formatoCLP } from "@/lib/montos";
 // el calculo, la tabla de minimos, los ejemplos y el JSON-LD de FAQ. Al cambiarlo
 // se actualiza toda la pagina. Antes el codigo usaba 539.000 y el texto decia
 // 529.000, de modo que la pagina se contradecia a si misma.
-// OJO: la especificacion de los abogados (dic-2026) indica "Ley 21.830, vigente
-// desde el 1 de mayo de 2026"; el comentario anterior decia 21 de septiembre.
-// El monto es el mismo ($553.553); falta confirmar la fecha de vigencia.
+// Ingreso minimo vigente desde el 1 de mayo de 2026 (Ley 21.830), confirmado por
+// los abogados. Antes este comentario decia 21 de septiembre: era un error.
 const INGRESO_MINIMO = CONSTANTES.IMR;
 
 // Tramos para analitica. Se registra el rango, nunca la cifra exacta: sirve igual

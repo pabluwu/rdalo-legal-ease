@@ -16,7 +16,7 @@
  * tablas y JSON-LD).
  */
 export const CONSTANTES = {
-  /** Ingreso minimo remuneracional (18 a 65 anos), en pesos. */
+  /** Ingreso minimo remuneracional (18 a 65 anos), en pesos. Ley 21.830, vigente desde el 1 de mayo de 2026. */
   IMR: 553553,
   /** Porcentaje minimo del IMR cuando hay un solo alimentario. */
   PCT_MIN_1: 0.4,
