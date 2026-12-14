@@ -1,12 +1,19 @@
 import { motion } from "framer-motion";
 import { Briefcase, Users, FileText, Landmark, PenLine } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 
-const services = [
+const services: {
+  icon: typeof Briefcase;
+  title: string;
+  description: string;
+  guia?: { to: string; label: string };
+}[] = [
   {
     icon: Briefcase,
     title: "Laboral",
     description: "Despidos, finiquitos, cobro de prestaciones, entre otros",
+    guia: { to: "/guias/finiquito", label: "Guía: finiquito, plazos y pago" },
   },
   {
     icon: Users,
@@ -22,6 +29,7 @@ const services = [
     icon: Landmark,
     title: "Tributario",
     description: "SII, multas, declaraciones, defensa, defensa de deudores, entre otros",
+    guia: { to: "/guias/convenio-y-condonacion-tgr", label: "Guía: condonación de deudas TGR" },
   },
   {
     icon: PenLine,
@@ -69,6 +77,14 @@ const Services = () => {
                     <p className="text-sm text-muted-foreground font-light">
                       {service.description}
                     </p>
+                    {service.guia && (
+                      <Link
+                        to={service.guia.to}
+                        className="mt-3 inline-block text-sm font-medium text-primary underline underline-offset-4"
+                      >
+                        {service.guia.label}
+                      </Link>
+                    )}
                   </CardContent>
                 </Card>
             </motion.div>

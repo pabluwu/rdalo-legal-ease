@@ -98,3 +98,29 @@ Marcas para no quedarse mirando el gráfico sin decidir nada.
 `seo-posiciones.csv` — una fila por semana y consulta, generada por el script. Se versiona
 en el repositorio a propósito: es el único registro de posiciones que sobrevive a los
 16 meses de retención de Search Console.
+
+---
+
+## Revisión de indexación del 14-dic-2026
+
+**Google (Search Console → Indexación, actualizado el 10-dic):** 9 páginas indexadas y 11 sin indexar.
+
+| Motivo | URL | Lectura |
+| --- | --- | --- |
+| Página con redirección (6) | URLs antiguas | Esperado. |
+| 404 (1) | `/cdn-cgi/l/email-protection` | Artefacto de Cloudflare Email Obfuscation, no es una página del sitio. Desaparece al desactivarlo en el panel. |
+| Duplicada sin canónica (1) | `https://api-michelle.acuerdalo.cl/` | Subdominio de API. No es del sitio; sin acción. |
+| Rastreada, sin indexar (1) | `https://api.acuerdalo.cl/` | Subdominio de API, rastreado el 4-dic. Sin acción. |
+| Descubierta, sin indexar (2) | `/guias/visitas-y-cuidado-personal`, `/quienes-somos` | **Son las dos páginas reales pendientes.** Nunca rastreadas (último rastreo N/D). |
+
+Conclusión: de las 11 URLs del sitemap faltan por indexar en Google solo `/guias/visitas-y-cuidado-personal` y `/quienes-somos`; el resto de lo «sin indexar» son redirecciones antiguas y subdominios de API.
+
+**Bing (URL Inspection):**
+- `/guias/finiquito` y `/guias/convenio-y-condonacion-tgr`: **indexadas** («Indexed successfully»). IndexNow funcionó.
+- La copia indexada marca «Meta Description too long or too short» y 3 imágenes sin `alt`. En el HTML actual las descripciones miden 153-154 caracteres y las 3 imágenes tienen `alt`. La prueba **Live URL** de la guía TGR (14-dic) da «No SEO/GEO issues found», así que los avisos vienen de una copia anterior de Bing.
+- Sitemap: 11 URLs descubiertas, rastreado el 12-dic. Rendimiento de Bing: 30 impresiones y 0 clics desde el 10-dic (la propiedad se importó el 9-dic).
+
+**Acciones derivadas**
+- [ ] Pedir indexación de `/quienes-somos` y `/guias/visitas-y-cuidado-personal` en Search Console (Inspección de URLs → Solicitar indexación). Reforzar el enlace interno a ambas.
+- [ ] Desactivar Email Obfuscation en Cloudflare (elimina el 404).
+- [ ] Opcional: bloquear `api*.acuerdalo.cl` a los buscadores (`X-Robots-Tag: noindex`) para que dejen de aparecer en el informe.

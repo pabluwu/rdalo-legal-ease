@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronRight, ArrowRight, CheckCircle2, User, Phone, Mail } from "lucide-react";
 import { waLink } from "@/lib/contacto";
+import { registrarEvento } from "@/analytics/clarity";
 
 interface ModalCalculadoraProps {
   open: boolean;
@@ -128,6 +129,7 @@ const ModalCalculadora: React.FC<ModalCalculadoraProps> = ({
                 href={waLink(`Hola, acabo de usar la calculadora de pensión y me gustaría una consulta profesional. Monto estimado: ${formatCurrency(montoCalculado)} por ${numeroHijos} ${numeroHijos === 1 ? 'hijo' : 'hijos'}.`)}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => registrarEvento("whatsapp_click", { origen: "modal_calculadora" })}
               >
                 <Phone className="w-5 h-5 mr-2 text-primary" />
                 Háblanos por WhatsApp más rápido.
@@ -298,7 +300,10 @@ const ModalCalculadora: React.FC<ModalCalculadoraProps> = ({
 
   return (
     <Dialog open={open} onOpenChange={(val) => {
-      if (!val) setStep(0); // Reset wizard on close
+      if (!val) {
+        registrarEvento("modal_cerrado", { paso: String(step) });
+        setStep(0); // Reset wizard on close
+      }
       onOpenChange(val);
     }}>
       <DialogContent className="sm:max-w-[450px] p-0 overflow-hidden border-none rounded-[2rem]">

@@ -25,7 +25,7 @@ import { useToast } from "@/hooks/use-toast";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import Seo from "@/seo/Seo";
-import { registrarCalculo } from "@/analytics/clarity";
+import { registrarCalculo, registrarEvento } from "@/analytics/clarity";
 import AuthorByline from "@/components/AuthorByline";
 import { buildBreadcrumbJsonLd } from "@/seo/breadcrumbJsonLd";
 import { buildArticleJsonLd } from "@/seo/articleJsonLd";
@@ -73,6 +73,27 @@ const formatoCLP = (valor: number) =>
     currency: "CLP",
     minimumFractionDigits: 0,
   }).format(Math.round(valor));
+
+/**
+ * Convierte lo que escribe la persona a un monto en pesos. En Chile el punto es
+ * separador de miles ("800.000") y la coma el decimal ("800,5"). `parseFloat`
+ * sobre "800.000" daba 800 y el calculo caia en silencio al minimo legal.
+ * Devuelve NaN si no hay ningun digito.
+ */
+const parseMontoCLP = (texto: string): number => {
+  const limpio = texto.replace(/[^\d,]/g, "");
+  if (!/\d/.test(limpio)) return NaN;
+  return parseFloat(limpio.replace(",", "."));
+};
+
+/** Muestra el monto con puntos de miles mientras se escribe ("800000" -> "800.000"). */
+const formatearMiles = (texto: string): string => {
+  const soloDigitos = texto.replace(/\D/g, "").replace(/^0+(?=\d)/, "");
+  return soloDigitos.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+};
+
+/** Por debajo de este monto casi seguro falto escribir ceros ("800" en vez de "800.000"). */
+const INGRESO_MINIMO_PLAUSIBLE = 10_000;
 
 /** Lo que da el calculo por hijo, antes de aplicar el tope. */
 const calculoPorHijoEnPesos = (hijos: number) =>
@@ -216,11 +237,19 @@ const CalculadoraPension = () => {
       return;
     }
 
-    const ingresos = parseFloat(ingresosPadre);
+    const ingresos = parseMontoCLP(ingresosPadre);
     if (isNaN(ingresos) || ingresos <= 0) {
       toast({
         title: "Error",
         description: "Por favor ingresa un monto válido de ingresos",
+        variant: "destructive",
+      });
+      return;
+    }
+    if (ingresos < INGRESO_MINIMO_PLAUSIBLE) {
+      toast({
+        title: "Revisa el monto",
+        description: `Ingresaste ${formatoCLP(ingresos)}. Escribe el sueldo mensual completo, por ejemplo 800.000.`,
         variant: "destructive",
       });
       return;
@@ -387,11 +416,12 @@ const CalculadoraPension = () => {
                   </span>
                   <Input
                     id="ingresos"
-                    type="number"
-                    min={0}
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="off"
                     placeholder="800.000"
                     value={ingresosPadre}
-                    onChange={(e) => setIngresosPadre(e.target.value)}
+                    onChange={(e) => setIngresosPadre(formatearMiles(e.target.value))}
                     className="pl-12 h-16 text-2xl font-bold rounded-2xl bg-muted/30 border-none focus-visible:ring-2 focus-visible:ring-primary transition-all"
                   />
                 </div>
@@ -765,7 +795,7 @@ const CalculadoraPension = () => {
             medidas de apremio como el arraigo, el arresto nocturno y la suspensión de la
             licencia de conducir. La{" "}
             <a
-              href="https://www.bcn.cl/leychile/navegar?idNorma=1181003"
+              href="https://www.bcn.cl/leychile/navegar?idLey=21389"
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary hover:underline"
@@ -899,7 +929,7 @@ const CalculadoraPension = () => {
         </p>
 
         <Button asChild size="lg">
-          <a target="_blank" href={waLink("Hola, acabo de usar la calculadora de pensión y me gustaría una consulta profesional.")}>Consultar por mi caso</a>
+          <a target="_blank" rel="noopener noreferrer" href={waLink("Hola, acabo de usar la calculadora de pensión y me gustaría una consulta profesional.")} onClick={() => registrarEvento("whatsapp_click", { origen: "cta_calculadora" })}>Consultar por mi caso</a>
         </Button>
       </div>
 
