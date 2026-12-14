@@ -121,6 +121,7 @@ Conclusión: de las 11 URLs del sitemap faltan por indexar en Google solo `/guia
 - Sitemap: 11 URLs descubiertas, rastreado el 12-dic. Rendimiento de Bing: 30 impresiones y 0 clics desde el 10-dic (la propiedad se importó el 9-dic).
 
 **Acciones derivadas**
-- [ ] Pedir indexación de `/quienes-somos` y `/guias/visitas-y-cuidado-personal` en Search Console (Inspección de URLs → Solicitar indexación). Reforzar el enlace interno a ambas.
+- [x] Indexación solicitada el 14-dic en Search Console para `/quienes-somos` y `/guias/visitas-y-cuidado-personal`. Google no detectaba ninguna página de referencia para `/quienes-somos` (solo el sitemap), y la guía de visitas solo aparece enlazada desde `/guias/medidas-de-proteccion/marco-teorico`.
+- [ ] Reforzar el enlace interno a ambas (p. ej. `/quienes-somos` desde la home y el footer; la guía de visitas desde `/guias` y la home). Revisar el estado el 21-dic.
 - [ ] Desactivar Email Obfuscation en Cloudflare (elimina el 404).
 - [ ] Opcional: bloquear `api*.acuerdalo.cl` a los buscadores (`X-Robots-Tag: noindex`) para que dejen de aparecer en el informe.
