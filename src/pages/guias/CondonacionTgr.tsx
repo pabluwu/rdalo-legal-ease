@@ -425,6 +425,11 @@ const CondonacionTgr = () => {
                   </Link>
                 </li>
                 <li>
+                  <Link className="hover:underline" to="/guias/ley-uber">
+                    Ley Uber: vigencia, requisitos y multas
+                  </Link>
+                </li>
+                <li>
                   <Link className="hover:underline" to="/guias">
                     Todas las guías legales
                   </Link>

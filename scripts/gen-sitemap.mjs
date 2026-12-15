@@ -34,6 +34,7 @@ const RUTAS = [
   { url: "/guias/medidas-de-proteccion", fuente: "src/pages/guias/MedidasProteccionIndex.tsx", priority: "0.8", changefreq: "weekly" },
   { url: "/guias/convenio-y-condonacion-tgr", fuente: "src/pages/guias/CondonacionTgr.tsx", priority: "0.8", changefreq: "weekly" },
   { url: "/guias/finiquito", fuente: "src/pages/guias/Finiquito.tsx", priority: "0.8", changefreq: "weekly" },
+  { url: "/guias/ley-uber", fuente: "src/pages/guias/LeyUber.tsx", priority: "0.8", changefreq: "weekly" },
   { url: "/guias", fuente: "src/pages/guias/GuiasIndex.tsx", priority: "0.7", changefreq: "monthly" },
   { url: "/quienes-somos", fuente: "src/pages/QuienesSomos.tsx", priority: "0.5", changefreq: "monthly" },
 ];

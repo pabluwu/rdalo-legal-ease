@@ -24,7 +24,7 @@ const GuiasIndex = () => {
     <main className="min-h-screen bg-background font-outfit">
       <Seo
         title="Guías legales en Chile | Acuérdalo"
-        description="Guías legales en Chile por tema: pensión de alimentos, divorcio, visitas y cuidado personal, medidas de protección, finiquito y condonación de deudas TGR."
+        description="Guías legales en Chile por tema: pensión de alimentos, divorcio, visitas y cuidado personal, medidas de protección, finiquito, condonación de deudas TGR y ley Uber."
         jsonLd={breadcrumbJsonLd}
       />
       <Navbar />
@@ -168,6 +168,24 @@ const GuiasIndex = () => {
                 <li>
                   <Link className="hover:underline" to="/guias/convenio-y-condonacion-tgr">
                     Condonación de deudas TGR: convenio y plazos
+                  </Link>
+                </li>
+              </ul>
+            </article>
+
+            <article className="rounded-2xl border border-border bg-card p-6">
+              <h2 className="text-2xl font-semibold text-foreground mb-3">
+                Transporte y regulatorio
+              </h2>
+              <p className="text-muted-foreground mb-4">
+                Qué es la Ley 21.553, cuándo empieza a regir tras la toma de razón de su
+                reglamento, qué exige a conductores, autos y aplicaciones, y qué multas
+                contempla.
+              </p>
+              <ul className="text-primary space-y-2 text-sm">
+                <li>
+                  <Link className="hover:underline" to="/guias/ley-uber">
+                    Ley Uber en Chile: vigencia, requisitos y multas
                   </Link>
                 </li>
               </ul>

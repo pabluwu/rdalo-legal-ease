@@ -10,6 +10,7 @@ const guideLinks = [
   { to: "/guias/medidas-de-proteccion", label: "Guías de medidas de protección" },
   { to: "/guias/finiquito", label: "Guía de finiquito laboral" },
   { to: "/guias/convenio-y-condonacion-tgr", label: "Guía de condonación de deudas TGR" },
+  { to: "/guias/ley-uber", label: "Guía de la Ley Uber" },
 ];
 
 const Footer = () => {
