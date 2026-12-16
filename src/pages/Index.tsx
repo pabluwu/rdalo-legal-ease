@@ -96,7 +96,7 @@ const Index = () => {
             <div className="text-center mb-12">
               <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">Agenda tu hora</h2>
               <p className="text-lg text-muted-foreground font-light max-w-2xl mx-auto">
-                Consulta legal de 30 minutos por videollamada o teléfono. Elige el día y la hora que te acomoden.
+                Consulta legal de 1 hora por videollamada o teléfono. Elige el día y la hora que te acomoden.
               </p>
             </div>
             <AgendaCita />

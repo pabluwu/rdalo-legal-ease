@@ -23,7 +23,7 @@ const Agenda = () => {
     <main className="min-h-screen bg-background font-outfit">
       <Seo
         title="Agenda tu hora | Acuérdalo"
-        description="Agenda en línea una consulta legal de 30 minutos con Acuérdalo, estudio jurídico online en Chile. Elige día y hora, por videollamada o teléfono."
+        description="Agenda en línea una consulta legal de 1 hora con Acuérdalo, estudio jurídico online en Chile. Elige día y hora, por videollamada o teléfono."
         jsonLd={breadcrumbJsonLd}
       />
       <Navbar />
@@ -45,7 +45,7 @@ const Agenda = () => {
             </Breadcrumb>
             <h1 className="text-4xl md:text-5xl font-bold text-foreground">Agenda tu hora</h1>
             <p className="text-lg text-muted-foreground max-w-3xl mt-4">
-              Consulta legal de 30 minutos por videollamada o teléfono, por $20.000. Elige un día y una hora
+              Consulta legal de 1 hora por videollamada o teléfono, por $20.000. Elige un día y una hora
               disponibles, déjanos tus datos y te contactaremos para confirmar.
             </p>
           </div>

@@ -8,7 +8,7 @@ const pricingItems = [
     price: "$20.000",
     description: "Evaluación inicial de tu caso",
     features: [
-      "30 minutos de asesoría",
+      "1 hora de asesoría",
       "Análisis de tu situación",
       "Orientación sobre pasos a seguir",
       "Por videollamada o teléfono",

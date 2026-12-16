@@ -14,7 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { API_BASE } from "@/lib/api";
-import { waLink } from "@/lib/contacto";
+import { ABOGADOS, waLink } from "@/lib/contacto";
 import { registrarEvento } from "@/analytics/clarity";
 import { cn } from "@/lib/utils";
 
@@ -67,9 +67,32 @@ const AvisoPago = ({ className }: { className?: string }) => (
   <div className={cn("flex gap-3 rounded-xl border border-primary/30 bg-primary/10 p-4 text-sm text-foreground", className)}>
     <AlertCircle className="h-5 w-5 shrink-0 text-primary" />
     <p>
-      La consulta debe estar pagada <strong>hasta 15 minutos antes</strong> de la hora agendada; de lo contrario, la
+      La consulta debe estar pagada <strong>hasta 1 hora antes</strong> de la hora agendada; de lo contrario, la
       cita se cancelará. Nuestro equipo te contactará para confirmar y enviarte los datos de transferencia.
     </p>
+  </div>
+);
+
+const AvisoUrgencia = ({ className }: { className?: string }) => (
+  <div className={cn("rounded-xl border border-border bg-muted/40 p-4 text-sm text-foreground", className)}>
+    <p>
+      Las horas se agendan con al menos 24 horas de anticipación. ¿Es urgente? Escríbenos directamente por WhatsApp:
+    </p>
+    <ul className="mt-3 flex flex-wrap gap-2">
+      {ABOGADOS.filter((abogado) => abogado.wa).map((abogado) => (
+        <li key={abogado.nombre}>
+          <a
+            href={waLink("Hola, necesito una asesoría urgente", abogado.wa)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-background px-4 font-medium text-foreground transition-colors hover:bg-muted"
+          >
+            <MessageCircle className="h-4 w-4 text-primary" />
+            {abogado.nombre}
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 );
 
@@ -258,6 +281,8 @@ const AgendaCita = () => {
           ) : (
             <p className="text-sm text-muted-foreground">Primero elige un día en el calendario.</p>
           )}
+
+          <AvisoUrgencia className="mt-6 max-w-[20rem]" />
         </div>
 
         {/* Paso 3: datos */}
@@ -271,7 +296,7 @@ const AgendaCita = () => {
               </span>
             </p>
           ) : (
-            <p className="text-sm text-muted-foreground mb-4">Consulta de 30 minutos por videollamada o teléfono.</p>
+            <p className="text-sm text-muted-foreground mb-4">Consulta de 1 hora por videollamada o teléfono.</p>
           )}
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
