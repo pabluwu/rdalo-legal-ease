@@ -54,8 +54,8 @@ export const INSTAGRAM = "https://www.instagram.com/acuerdalo.cl/";
 
 export const WHATSAPP_PRINCIPAL = ABOGADOS[1].wa!; // Michelle; cambiar aquí si se prefiere a Miguel
 
-export const waLink = (texto?: string) =>
-  `https://wa.me/${WHATSAPP_PRINCIPAL}${texto ? `?text=${encodeURIComponent(texto)}` : ""}`;
+export const waLink = (texto?: string, numero: string = WHATSAPP_PRINCIPAL) =>
+  `https://wa.me/${numero}${texto ? `?text=${encodeURIComponent(texto)}` : ""}`;
 
 /** "+56 9 9775 7311" -> "tel:+56997757311" */
 export const telLink = (telefono: string) => `tel:${telefono.replace(/\s/g, "")}`;
