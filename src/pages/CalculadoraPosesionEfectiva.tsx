@@ -96,10 +96,10 @@ const faqSchema = {
   })),
 };
 
-const pageTitle = "Calculadora de posesión efectiva Chile 2026 | Costo y impuesto";
+const pageTitle = "Calculadora posesión efectiva Chile 2026 | Costo e impuesto";
 const pageH1 = "Calculadora de costo de posesión efectiva en Chile";
 const pageDescription =
-  "Calcula el costo de la posesión efectiva en Chile 2026: Registro Civil, Conservador de Bienes Raíces e impuesto a la herencia por heredero. Resultado al instante.";
+  "Calcula el costo de la posesión efectiva en Chile 2026: Registro Civil, Conservador de Bienes Raíces e impuesto a la herencia por heredero. Al instante.";
 
 const articleJsonLd = buildArticleJsonLd({
   headline: pageH1,

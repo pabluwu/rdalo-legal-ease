@@ -159,7 +159,7 @@ const CalculadoraFiniquito = () => {
     <main className="min-h-screen bg-background">
       <Seo
         title="Calculadora de finiquito Chile 2026 | Gratis"
-        description="Calcula gratis tu finiquito en Chile 2026: aviso previo, años de servicio, feriado proporcional, recargos y nulidad del despido. Con el tope de 90 UF y 11 años."
+        description="Calcula gratis tu finiquito en Chile 2026: aviso previo, años de servicio, feriado proporcional, recargos y nulidad del despido. Tope de 90 UF y 11 años."
         canonical="https://acuerdalo.cl/calculadora-finiquito"
         jsonLd={[articleJsonLd, faqSchema, breadcrumbJsonLd]}
       />
