@@ -21,3 +21,6 @@ export const autorRef = { "@id": AUTOR_ID };
 
 /** Referencia a Miguel, que firma las guías fuera de derecho de familia. */
 export const miguelRef = { "@id": MIGUEL_ID };
+
+/** Referencia a Daniella, que firma la calculadora de posesión efectiva. */
+export const daniellaRef = { "@id": DANIELLA_ID };

@@ -1,5 +1,7 @@
 import type { Autor } from "@/components/AuthorByline";
-import { SITE_URL, autorRef, miguelRef, orgRef } from "./entities";
+import { SITE_URL, autorRef, daniellaRef, miguelRef, orgRef } from "./entities";
+
+const AUTORES = { michelle: autorRef, miguel: miguelRef, daniella: daniellaRef } as const;
 
 type ArticleInput = {
   /** Titular de la guía, el mismo que ve el usuario en el H1. */
@@ -43,7 +45,7 @@ export function buildArticleJsonLd({
     inLanguage: "es-CL",
     datePublished,
     dateModified,
-    author: autor === "miguel" ? miguelRef : autorRef,
+    author: AUTORES[autor],
     publisher: orgRef,
     image: `${SITE_URL}/og-image.jpg`,
   };

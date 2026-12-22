@@ -2,11 +2,12 @@ import { Link } from "react-router-dom";
 import { ABOGADOS } from "@/lib/contacto";
 
 /** Quién firma la guía. Debe coincidir con el `author` de su `Article` JSON-LD. */
-export type Autor = "michelle" | "miguel";
+export type Autor = "michelle" | "miguel" | "daniella";
 
 const FIRMAS: Record<Autor, (typeof ABOGADOS)[number]> = {
   miguel: ABOGADOS[0],
   michelle: ABOGADOS[1],
+  daniella: ABOGADOS[2],
 };
 
 type AuthorBylineProps = {

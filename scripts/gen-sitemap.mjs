@@ -29,6 +29,7 @@ const RUTAS = [
   { url: "/agenda", fuente: "src/pages/Agenda.tsx", priority: "0.9", changefreq: "weekly" },
   { url: "/calculadora-pension", fuente: "src/pages/CalculadoraPension.tsx", priority: "0.9", changefreq: "weekly" },
   { url: "/calculadora-finiquito", fuente: "src/pages/CalculadoraFiniquito.tsx", priority: "0.9", changefreq: "weekly" },
+  { url: "/calculadora-posesion-efectiva", fuente: "src/pages/CalculadoraPosesionEfectiva.tsx", priority: "0.9", changefreq: "weekly" },
   { url: "/divorcio-en-chile", fuente: "src/pages/DivorcioEnChile.tsx", priority: "0.9", changefreq: "weekly" },
   { url: "/guias/pension-de-alimentos", fuente: "src/pages/guias/PensionAlimentosIndex.tsx", priority: "0.8", changefreq: "weekly" },
   { url: "/guias/visitas-y-cuidado-personal", fuente: "src/pages/guias/VisitasCuidadoPersonalIndex.tsx", priority: "0.8", changefreq: "weekly" },
