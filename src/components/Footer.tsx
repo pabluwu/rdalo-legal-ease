@@ -4,6 +4,7 @@ import { ABOGADOS, INSTAGRAM, telLink, waLink } from "@/lib/contacto";
 
 const guideLinks = [
   { to: "/calculadora-pension", label: "Calculadora de pensión de alimentos" },
+  { to: "/calculadora-finiquito", label: "Calculadora de finiquito" },
   { to: "/guias/pension-de-alimentos", label: "Guías de pensión de alimentos" },
   { to: "/divorcio-en-chile", label: "Guías de divorcio" },
   { to: "/guias/visitas-y-cuidado-personal", label: "Guías de visitas y cuidado personal" },

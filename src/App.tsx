@@ -14,6 +14,7 @@ export const routes: RouteRecord[] = [
     children: [
       { index: true, lazy: () => import("./pages/Index").then(page) },
       { path: "calculadora-pension", lazy: () => import("./pages/CalculadoraPension").then(page) },
+      { path: "calculadora-finiquito", lazy: () => import("./pages/CalculadoraFiniquito").then(page) },
       { path: "quienes-somos", lazy: () => import("./pages/QuienesSomos").then(page) },
       { path: "agenda", lazy: () => import("./pages/Agenda").then(page) },
       { path: "divorcio-en-chile", lazy: () => import("./pages/DivorcioEnChile").then(page) },

@@ -79,3 +79,11 @@ export function registrarCalculo({
     es_pensionado: esPensionado ? "si" : "no",
   });
 }
+
+/**
+ * Cálculo de otras calculadoras (finiquito, posesión efectiva). Solo etiquetas
+ * en tramos (ver `tramos.ts`), nunca cifras exactas.
+ */
+export function registrarCalculoGenerico(nombreEvento: string, etiquetas: Record<string, string>) {
+  registrarEvento(nombreEvento, etiquetas);
+}

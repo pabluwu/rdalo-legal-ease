@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "seo:postbuild": "node scripts/gen-sitemap.mjs dist && node scripts/fix-charset.mjs dist",
-    "test:calculo": "node scripts/test-calculo-alimentos.mjs"
+    "test:calculo": "node scripts/test-calculo-alimentos.mjs",
+    "test:finiquito": "node scripts/test-calculo-finiquito.mjs"
   },
   "dependencies": {
     "@fontsource-variable/outfit": "^5.3.1",
