@@ -126,3 +126,66 @@ Conclusión: de las 11 URLs del sitemap faltan por indexar en Google solo `/guia
 - [x] Cloudflare Web Analytics desactivado (comprobado en producción el 14-dic: sin `cloudflareinsights`).
 - [x] Email Obfuscation desactivado en Cloudflare y caché purgada (comprobado el 14-dic: 0 enlaces `email-protection` en home, `/quienes-somos` y guías). El 404 de `/cdn-cgi/l/email-protection` saldrá del informe de Search Console cuando Google lo vuelva a rastrear.
 - [ ] Opcional: bloquear `api*.acuerdalo.cl` a los buscadores (`X-Robots-Tag: noindex`) para que dejen de aparecer en el informe.
+
+---
+
+## Serie semanal (lunes a domingo)
+
+Una fila por semana, para ver cómo cambia el sitio entero. La posición de las consultas
+de la calculadora sigue en `seo-posiciones.csv`.
+
+| Semana | Google impr. | Google clics | Google pos. | Calculadora (impr. · pos.) | Indexadas Google | Bing impr. · clics | Sesiones Clarity desde buscadores | Sesiones calculadora |
+| --- | ---: | ---: | ---: | --- | ---: | --- | ---: | ---: |
+| 7–13 dic | 222 | 3 | 28,7 | 101 · 17,3 (2 clics) | 9 | 36 · 0 ⁽¹⁾ | 3 | 7 |
+| 14–20 dic | 428 | 2 | 14,3 | 105 · 10,8 (0 clics) | 12 | 169 · 4 | 7 | 9 |
+
+⁽¹⁾ Bing solo tiene datos desde el 10-dic (propiedad importada el 9-dic).
+
+---
+
+## Revisión semanal del 22-dic-2026 (semana 14–20 dic)
+
+**Lo principal:** la guía `/guias/ley-uber`, publicada el 15-dic, ya es la página con más
+impresiones de Google (186, posición 6,2, 2 clics). Las impresiones del sitio casi se
+duplicaron (222 → 428) y la posición media pasó de 28,7 a 14,3, sobre todo por esa guía.
+
+**Google por página**
+
+| Página | Impr. | Clics | Pos. | Semana anterior |
+| --- | ---: | ---: | ---: | --- |
+| `/guias/ley-uber` | 186 | 2 | 6,2 | nueva |
+| `/calculadora-pension` | 105 | 0 | 10,8 | 101 · 17,3 |
+| `/guias/convenio-y-condonacion-tgr` | 52 | 0 | 12,0 | 22 · 10,1 |
+| `/guias/finiquito` | 39 | 0 | 31,6 | 29 · 25,3 |
+| `/guias/visitas-y-cuidado-personal` | 19 | 0 | 34,8 | sin impresiones |
+| `/divorcio-en-chile` | 11 | 0 | 78,0 | 25 · 74,3 |
+| `/guias/pension-de-alimentos` | 4 | 0 | 68,2 | 14 · 69,4 |
+
+- Móvil: posición 6,8 (292 impr.). Escritorio: 31,1 (133 impr.).
+- Calculadora: la página sube de 17,3 a 10,8, pero de las consultas que se siguen solo
+  «calculadora de pensión de alimentos» tuvo impresiones (1, posición 38). La mejora
+  viene de consultas que Google no muestra.
+- Ley Uber: las consultas son «ley uber» (8,5), «cuándo sale / cuándo rige la ley uber»
+  (6–10). CTR 1,1 % en posición 6: bajo para esa posición.
+
+**Indexación (Search Console):** 12 indexadas y 0 «descubierta, sin indexar».
+`/quienes-somos` y `/guias/visitas-y-cuidado-personal` ya entraron (indexación
+solicitada el 14-dic). Las 9 sin indexar son las 6 redirecciones antiguas, el 404 de
+`/cdn-cgi/l/email-protection` y los subdominios de API.
+
+**Bing:** 169 impresiones y 4 clics (los 4 el 14 y 15-dic). Las impresiones diarias
+bajan desde el pico del 16-dic (40 → 12 el 20-dic): revisar si sigue la próxima semana.
+
+**Clarity:** 55 sesiones directas, 6 de Bing, 1 de Google, 2 de Instagram. 9 sesiones en
+la calculadora. Los eventos propios (`calculo_pension`, `whatsapp_click`) no se ven desde
+la conexión de Clarity: hay que mirarlos en el panel.
+
+**Acciones**
+- [ ] Ley Uber: la Contraloría tomó razón del reglamento (Decreto 95/2026 del MTT) el
+  10-dic, pero al 22-dic no aparece publicado en el Diario Oficial. El día que se publique,
+  actualizar la guía con la fecha de publicación y de vigencia (publicación + 30 días), y
+  llevar esa fecha al título y la descripción.
+- [ ] Ley Uber: si el CTR sigue bajo 2 % con la posición en 6, probar un título que
+  responda «cuándo rige».
+- [ ] `/divorcio-en-chile` sigue en posición 74–78: decidir si se reescribe.
+- [ ] Bing: confirmar si la baja de impresiones diarias continúa.
