@@ -113,9 +113,9 @@ const Finiquito = () => {
                 derechos
               </h1>
               <p className="text-lg text-muted-foreground max-w-3xl">
-                Escrita para el trabajador: qué debe incluir tu finiquito según cómo terminó el
-                contrato, cuánto tiempo tiene el empleador para pagarlo y qué revisar antes de
-                firmar, porque después es difícil reclamar.
+                Qué debe incluir tu finiquito según cómo terminó el contrato, cuánto tiempo
+                tiene el empleador para pagarlo y qué revisar antes de firmarlo, porque después
+                es difícil reclamar.
               </p>
               <AuthorByline updatedAt="9 de diciembre de 2026" />
             </div>
@@ -180,7 +180,7 @@ const Finiquito = () => {
               <p className="text-muted-foreground leading-relaxed mt-4">
                 Una vez firmado y ratificado ante un ministro de fe, tiene poder liberatorio: se
                 entiende que el empleador ya no te debe nada más por lo que aparece en él. Por
-                eso el momento de revisar montos y causal es antes de firmar, no después.
+                eso los montos y la causal se revisan antes de firmar.
               </p>
             </section>
 
@@ -304,9 +304,8 @@ const Finiquito = () => {
                   plazo;
                 </li>
                 <li>
-                  y la ley presume indefinido al trabajador que prestó servicios discontinuos en
-                  virtud de más de dos contratos a plazo durante doce meses o más en un período
-                  de quince meses.
+                  y por presunción legal, si prestaste servicios discontinuos en virtud de más de
+                  dos contratos a plazo durante doce meses o más en un período de quince meses.
                 </li>
               </ul>
               <p className="text-muted-foreground leading-relaxed mt-4">
@@ -347,8 +346,8 @@ const Finiquito = () => {
                 6. Reserva de derechos: firmar sin renunciar a reclamar
               </h2>
               <p className="text-muted-foreground leading-relaxed">
-                Si estás de acuerdo con una parte del finiquito pero no con otra —la causal, un
-                monto, horas extra impagas—, puedes firmar con reserva de derechos. Consiste en
+                Si estás de acuerdo con una parte del finiquito pero no con otra (la causal, un
+                monto, horas extra impagas), puedes firmar con reserva de derechos. Consiste en
                 escribir, antes de tu firma y de forma específica, qué te reservas para reclamar.
                 Por ejemplo: «Me reservo el derecho a demandar por despido injustificado y por el
                 cobro de horas extraordinarias».

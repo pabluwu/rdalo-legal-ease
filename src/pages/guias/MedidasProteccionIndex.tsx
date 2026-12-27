@@ -21,13 +21,13 @@ const faqs = [
     id: "concepto",
     question: "¿Qué son las medidas de protección de derechos?",
     answer:
-      "Son resoluciones judiciales dictadas por los Tribunales de Familia para cesar una vulneración de derechos de un niño, niña o adolescente y restituir el pleno ejercicio de esos derechos.",
+      "Son resoluciones judiciales que dictan los Tribunales de Familia para poner fin a una vulneración de derechos de un niño, niña o adolescente y restituirle el pleno ejercicio de esos derechos.",
   },
   {
     id: "sin-controversia",
     question: "¿Las causas de protección tienen controversia entre partes?",
     answer:
-      "No. En las causas de protección no existe una controversia entre partes; el foco del proceso es el bienestar del niño.",
+      "No. En las causas de protección no hay una controversia entre partes: el proceso se centra en el bienestar del niño.",
   },
   {
     id: "marco-legal",
@@ -39,7 +39,7 @@ const faqs = [
     id: "vulneracion",
     question: "¿Qué se entiende por vulneración de derechos?",
     answer:
-      "La intervención judicial ocurre cuando existen hechos graves que afectan los derechos fundamentales del niño, como maltrato físico o psicológico, negligencia grave, abuso sexual, exposición a violencia intrafamiliar o consumo problemático de alcohol o drogas por parte de cuidadores.",
+      "El tribunal interviene cuando hay hechos graves que afectan los derechos fundamentales del niño, como maltrato físico o psicológico, negligencia grave, abuso sexual, exposición a violencia intrafamiliar o consumo problemático de alcohol o drogas por parte de cuidadores.",
   },
   {
     id: "inicio-causa",
@@ -57,7 +57,7 @@ const faqs = [
     id: "curador",
     question: "¿Qué rol cumple el curador ad litem?",
     answer:
-      "Es un abogado designado por el Estado que representa los intereses del niño, vela por el debido proceso y conoce su realidad personal y familiar.",
+      "Es un abogado designado por el Estado que representa los intereses del niño, vela por el debido proceso y conoce de primera mano su realidad personal y familiar.",
   },
   {
     id: "termino",
@@ -143,9 +143,9 @@ const MedidasProteccionIndex = () => {
                 Medidas de protección de derechos en Chile
               </h1>
               <p className="text-lg text-muted-foreground max-w-3xl">
-                Guía jurídica sobre medidas de protección: concepto, marco legal, vulneración de
-                derechos, inicio de causas, tipos de medidas, rol del curador ad litem y término de
-                la medida.
+                Qué son las medidas de protección, qué normas las regulan, cuándo hay vulneración de
+                derechos, quién puede iniciar la causa, qué medidas puede dictar el tribunal, qué
+                hace el curador ad litem y cómo termina la medida.
               </p>
               <AuthorByline updatedAt="21 de septiembre de 2026" />
             </div>
@@ -191,14 +191,14 @@ const MedidasProteccionIndex = () => {
                 1. Concepto de las medidas de protección
               </h2>
               <p className="text-muted-foreground leading-relaxed">
-                Las medidas de protección son resoluciones judiciales dictadas por los Tribunales
-                de Familia con el objetivo de cesar una vulneración de derechos de un niño, niña o
-                adolescente y restituirle el pleno ejercicio de los mismos.
+                Las medidas de protección son resoluciones judiciales que dictan los Tribunales de
+                Familia para poner fin a una vulneración de derechos de un niño, niña o adolescente
+                y restituirle el pleno ejercicio de esos derechos.
               </p>
               <p className="text-muted-foreground leading-relaxed mt-4">
                 A diferencia de otros procedimientos de familia, como alimentos o visitas, en las
-                causas de protección no existe una controversia entre partes. El foco central del
-                proceso es exclusivamente el bienestar del niño.
+                causas de protección no hay una controversia entre partes. El proceso se centra
+                solo en el bienestar del niño.
               </p>
             </section>
 
@@ -207,8 +207,7 @@ const MedidasProteccionIndex = () => {
                 2. Marco legal del sistema de protección
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                El sistema de protección de derechos de la niñez en Chile se sustenta en un marco
-                normativo robusto.
+                El sistema de protección de derechos de la niñez en Chile se apoya en estas normas:
               </p>
               <div className="space-y-4">
                 <div>
@@ -223,9 +222,8 @@ const MedidasProteccionIndex = () => {
                     >
                       Ley N° 19.968
                     </a>{" "}
-                    regula el procedimiento de protección, estableciendo las reglas procesales y
-                    las facultades del juez para intervenir cuando existe una vulneración de
-                    derechos.
+                    regula el procedimiento de protección: fija las reglas procesales y las
+                    facultades del juez para intervenir cuando hay una vulneración de derechos.
                   </p>
                 </div>
                 <div>
@@ -243,7 +241,7 @@ const MedidasProteccionIndex = () => {
                       Ley N° 21.430
                     </a>{" "}
                     establece el deber del Estado, la familia y la sociedad de garantizar el
-                    desarrollo integral de niños, niñas y adolescentes, reconociéndolos como
+                    desarrollo integral de niños, niñas y adolescentes, y los reconoce como
                     sujetos de derechos.
                   </p>
                 </div>
@@ -252,8 +250,8 @@ const MedidasProteccionIndex = () => {
                     2.3 Convención sobre los Derechos del Niño
                   </h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    Tratado internacional ratificado por Chile con rango constitucional, que obliga
-                    a considerar el interés superior del niño como principio rector de toda decisión
+                    Es un tratado internacional ratificado por Chile, con rango constitucional, que
+                    obliga a considerar el interés superior del niño como principio rector de toda decisión
                     que le afecte.
                   </p>
                 </div>
@@ -282,9 +280,9 @@ const MedidasProteccionIndex = () => {
                 3. ¿Qué se entiende por vulneración de derechos?
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                No toda dificultad familiar da lugar a una medida de protección. La intervención
-                judicial ocurre cuando existen hechos graves que afectan los derechos fundamentales
-                del niño, como:
+                No toda dificultad familiar da lugar a una medida de protección. El tribunal
+                interviene cuando hay hechos graves que afectan los derechos fundamentales del
+                niño, como:
               </p>
               <ul className="list-disc list-outside ml-5 text-muted-foreground space-y-1">
                 <li>maltrato físico o psicológico</li>
@@ -300,7 +298,7 @@ const MedidasProteccionIndex = () => {
                 4. ¿Quién puede iniciar una causa de protección?
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                El procedimiento puede iniciarse por distintas vías:
+                El procedimiento puede iniciarse de tres formas:
               </p>
               <div className="space-y-4">
                 <div>
@@ -353,7 +351,7 @@ const MedidasProteccionIndex = () => {
                     5.2 Medidas de protección definitivas
                   </h3>
                   <p className="text-muted-foreground leading-relaxed mb-2">
-                    Luego del análisis del caso, el tribunal puede ordenar:
+                    Después de analizar el caso, el tribunal puede ordenar:
                   </p>
                   <ul className="list-disc list-outside ml-5 text-muted-foreground space-y-1">
                     <li>apoyo ambulatorio con programas de intervención</li>
@@ -370,15 +368,15 @@ const MedidasProteccionIndex = () => {
                 6. El rol del curador ad litem y la opinión del niño
               </h2>
               <p className="text-muted-foreground leading-relaxed">
-                En las causas de protección, el niño cuenta con representación legal propia.
+                En las causas de protección, el niño tiene representación legal propia.
               </p>
               <div className="space-y-4 mt-4">
                 <div>
                   <h3 className="text-lg font-semibold text-foreground">6.1 Curador ad litem</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    Es un abogado designado por el Estado cuya función es representar los intereses
-                    del niño, velar por el debido proceso y conocer directamente su realidad personal
-                    y familiar.
+                    Es un abogado designado por el Estado que representa los intereses del niño,
+                    vela por el debido proceso y conoce de primera mano su realidad personal y
+                    familiar.
                   </p>
                 </div>
                 <div>
@@ -415,8 +413,8 @@ const MedidasProteccionIndex = () => {
                 <div>
                   <h3 className="text-lg font-semibold text-foreground">7.2 Seguimiento judicial</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    El tribunal realiza audiencias periódicas para evaluar avances, pudiendo
-                    flexibilizar la medida, mantenerla o hacerla más restrictiva. La causa termina
+                    El tribunal realiza audiencias periódicas para evaluar avances. En ellas
+                    puede flexibilizar la medida, mantenerla o hacerla más restrictiva. La causa termina
                     con el cese de la medida de protección cuando se acredita que la vulneración ha
                     sido superada.
                   </p>
@@ -472,10 +470,10 @@ const MedidasProteccionIndex = () => {
             <div className="rounded-2xl border border-border bg-card p-6">
               <h2 className="text-base font-semibold text-foreground mb-3">Puntos clave</h2>
               <ul className="text-sm text-muted-foreground space-y-2">
-                <li>Medidas dictadas por Tribunales de Familia.</li>
-                <li>Foco en el bienestar del niño, sin controversia.</li>
-                <li>Medidas urgentes y definitivas según gravedad.</li>
-                <li>Seguimiento judicial hasta superar vulneración.</li>
+                <li>Las dictan los Tribunales de Familia.</li>
+                <li>Se centran en el bienestar del niño; no hay controversia entre partes.</li>
+                <li>Hay medidas urgentes y definitivas, según la gravedad del caso.</li>
+                <li>El tribunal hace seguimiento hasta que se supera la vulneración.</li>
               </ul>
             </div>
             <div className="rounded-2xl border border-border bg-muted/40 p-6">

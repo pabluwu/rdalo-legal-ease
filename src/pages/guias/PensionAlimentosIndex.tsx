@@ -39,7 +39,7 @@ const faqs = [
     id: "requisitos-tribunal",
     question: "¿Qué requisitos exige el tribunal para otorgar una pensión?",
     answer:
-      "Se exige título legal, estado de necesidad del alimentario y capacidad económica del alimentante. Estos elementos deben acreditarse copulativamente.",
+      "Se exige título legal, estado de necesidad del alimentario y capacidad económica del alimentante. Hay que acreditar los tres a la vez.",
   },
   {
     id: "calculo-pension",
@@ -51,7 +51,7 @@ const faqs = [
     id: "incumplimiento",
     question: "¿Qué ocurre si no se paga la pensión de alimentos?",
     answer:
-      "El incumplimiento se persigue mediante liquidación de deuda. Puede implicar ingreso al Registro Nacional de Deudores, Mecanismo de Pago Efectivo y medidas de apremio como arraigo, arresto y suspensión de licencia.",
+      "La deuda se cobra a partir de una liquidación. Quien no paga puede quedar inscrito en el Registro Nacional de Deudores y enfrentar el Mecanismo de Pago Efectivo y medidas de apremio como arraigo, arresto y suspensión de licencia.",
   },
   {
     id: "aumento-pension",
@@ -63,7 +63,7 @@ const faqs = [
     id: "visitas",
     question: "¿La pensión de alimentos afecta el derecho de visitas?",
     answer:
-      "No. La pensión de alimentos y la relación directa y regular son derechos independientes. No pagar no habilita a impedir visitas y no permitir visitas no habilita a dejar de pagar.",
+      "No. La pensión de alimentos y la relación directa y regular son derechos independientes. No pagar no habilita a impedir visitas, y no permitir visitas no habilita a dejar de pagar.",
   },
 ];
 
@@ -137,9 +137,9 @@ const PensionAlimentosIndex = () => {
                 Pensión de alimentos en Chile: marco jurídico y requisitos clave
               </h1>
               <p className="text-lg text-muted-foreground max-w-3xl">
-                Informe jurídico sobre la pensión de alimentos en Chile: naturaleza jurídica,
-                marco legal, requisitos, procedimiento, cálculo, incumplimiento y su relación con
-                el derecho de visitas.
+                Qué es la pensión de alimentos en Chile, qué leyes la regulan, quién puede pedirla,
+                cómo se tramita y se calcula, qué pasa si no se paga y cómo se relaciona con el
+                derecho de visitas.
               </p>
               <AuthorByline updatedAt="14 de diciembre de 2026" />
             </div>
@@ -188,10 +188,9 @@ const PensionAlimentosIndex = () => {
                 1. Naturaleza jurídica de la pensión de alimentos
               </h2>
               <p className="text-muted-foreground leading-relaxed">
-                La pensión de alimentos en el ordenamiento jurídico chileno no constituye un mero
-                pago de dinero, sino un derecho humano fundamental derivado de la filiación y la
-                solidaridad familiar. Su naturaleza jurídica corresponde a una asignación forzosa,
-                es decir, una obligación impuesta por la ley.
+                En Chile, la pensión de alimentos es un derecho humano fundamental que nace de la
+                filiación y la solidaridad familiar. Jurídicamente es una asignación forzosa: una
+                obligación que impone la ley. Por eso es:
               </p>
               <ul className="list-disc list-outside ml-5 text-muted-foreground mt-4 space-y-1">
                 <li>irrenunciable</li>
@@ -199,8 +198,8 @@ const PensionAlimentosIndex = () => {
                 <li>inembargable</li>
               </ul>
               <p className="text-muted-foreground leading-relaxed mt-4">
-                Su finalidad es asegurar la subsistencia y el desarrollo integral del alimentario,
-                permitiéndole vivir de manera acorde a su posición social.
+                Busca asegurar la subsistencia y el desarrollo integral de quien la recibe (el
+                alimentario), para que viva de manera acorde a su posición social.
               </p>
             </section>
 
@@ -213,8 +212,8 @@ const PensionAlimentosIndex = () => {
                   <h3 className="text-lg font-semibold text-foreground">2.1 Código Civil</h3>
                   <p className="text-muted-foreground leading-relaxed">
                     El Código Civil, en su artículo 321 y siguientes, establece quiénes se deben
-                    alimentos y define su alcance, indicando que deben ser suficientes para
-                    permitir al alimentario subsistir modestamente conforme a su posición social.
+                    alimentos y define su alcance: deben ser suficientes para que el alimentario
+                    subsista modestamente, conforme a su posición social.
                   </p>
                 </div>
                 <div>
@@ -248,7 +247,7 @@ const PensionAlimentosIndex = () => {
                     >
                       Ley N° 21.484
                     </a>{" "}
-                    introdujo el Mecanismo de Pago Efectivo, permitiendo al tribunal investigar el
+                    introdujo el Mecanismo de Pago Efectivo, que permite al tribunal investigar el
                     patrimonio del deudor en cuentas bancarias, instrumentos financieros y fondos
                     previsionales.
                   </p>
@@ -267,8 +266,8 @@ const PensionAlimentosIndex = () => {
                     >
                       Ley N° 21.389
                     </a>{" "}
-                    establece un sistema de control que genera consecuencias civiles, financieras y
-                    administrativas para quienes adeudan pensiones de alimentos.
+                    creó este registro, que trae consecuencias civiles, financieras y
+                    administrativas para quienes deben pensiones de alimentos.
                   </p>
                 </div>
               </div>
@@ -293,8 +292,8 @@ const PensionAlimentosIndex = () => {
                 4. Requisitos para que el tribunal otorgue una pensión
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                Para que proceda una demanda de alimentos deben concurrir copulativamente los
-                siguientes elementos:
+                Para que proceda una demanda de alimentos deben cumplirse estos tres requisitos a
+                la vez:
               </p>
               <div className="space-y-4">
                 <div>
@@ -308,8 +307,8 @@ const PensionAlimentosIndex = () => {
                     4.2 Estado de necesidad del alimentario
                   </h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    El demandante debe acreditar sus gastos mensuales, incluyendo vivienda,
-                    alimentación, salud, educación, recreación y servicios básicos. La pensión busca
+                    El demandante debe acreditar sus gastos mensuales: vivienda, alimentación,
+                    salud, educación, recreación y servicios básicos. La pensión busca
                     mantener el nivel de vida del menor.
                   </p>
                 </div>
@@ -318,8 +317,8 @@ const PensionAlimentosIndex = () => {
                     4.3 Capacidad económica del alimentante
                   </h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    Debe acreditarse la existencia de ingresos o bienes. En caso de no probarse el
-                    ingreso real, la ley presume capacidad mínima.
+                    Debe acreditarse que tiene ingresos o bienes. Si no se prueba su ingreso real,
+                    la ley presume una capacidad mínima.
                   </p>
                 </div>
               </div>
@@ -330,10 +329,9 @@ const PensionAlimentosIndex = () => {
                 5. Proceso de tramitación de la pensión de alimentos
               </h2>
               <p className="text-muted-foreground leading-relaxed">
-                El procedimiento comienza obligatoriamente con una mediación familiar. Si existe
-                acuerdo, este se aprueba judicialmente y tiene valor de sentencia. Si no hay
-                acuerdo, se emite un certificado de mediación frustrada, requisito indispensable
-                para demandar ante el tribunal.
+                El procedimiento parte con una mediación familiar obligatoria. Si hay acuerdo, el
+                tribunal lo aprueba y tiene valor de sentencia. Si no lo hay, se emite un
+                certificado de mediación frustrada: sin él no puedes demandar ante el tribunal.
               </p>
             </section>
 
@@ -342,9 +340,8 @@ const PensionAlimentosIndex = () => {
                 6. Determinación y cálculo de la pensión de alimentos
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                El cálculo no se basa únicamente en porcentajes, sino en las necesidades de los
-                hijos y en las facultades económicas de quien paga, dentro de un mínimo y un
-                tope que fija la ley.
+                La ley fija un mínimo y un tope. Dentro de ese rango, el monto depende de las
+                necesidades de los hijos y de las facultades económicas de quien paga.
               </p>
               <div className="space-y-4">
                 <div>
@@ -400,7 +397,7 @@ const PensionAlimentosIndex = () => {
                 <Link to="/calculadora-pension" className="text-primary hover:underline">
                   calculadora de pensión de alimentos
                 </Link>{" "}
-                para estimar un monto de referencia según tu caso; explica el{" "}
+                para estimar un monto de referencia según tu caso. Ahí también está explicado el{" "}
                 <Link to="/calculadora-pension#metodo-de-calculo" className="text-primary hover:underline">
                   paso a paso del cálculo
                 </Link>
@@ -413,7 +410,8 @@ const PensionAlimentosIndex = () => {
                 7. Incumplimiento y medidas de ejecución
               </h2>
               <p className="text-muted-foreground leading-relaxed">
-                El incumplimiento se persigue mediante liquidación de deuda.
+                Si no se paga, la deuda se cobra a partir de una liquidación y pueden aplicarse
+                estas medidas.
               </p>
               <div className="space-y-4 mt-4">
                 <div>
@@ -421,7 +419,7 @@ const PensionAlimentosIndex = () => {
                     7.1 Registro Nacional de Deudores
                   </h3>
                   <p className="text-muted-foreground leading-relaxed mb-2">
-                    El ingreso al registro produce consecuencias como:
+                    Quedar inscrito en el registro trae consecuencias como:
                   </p>
                   <ul className="list-disc list-outside ml-5 text-muted-foreground space-y-1">
                     <li>retención de devoluciones de impuestos</li>
@@ -486,16 +484,17 @@ const PensionAlimentosIndex = () => {
                 9. Pensión de alimentos y derecho de visitas
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                La pensión de alimentos y la relación directa y regular son derechos independientes.
+                La pensión de alimentos y la relación directa y regular (las visitas) son derechos
+                independientes:
               </p>
               <ul className="list-disc list-outside ml-5 text-muted-foreground space-y-1">
                 <li>No pagar pensión no habilita a impedir visitas.</li>
                 <li>No permitir visitas no habilita a dejar de pagar.</li>
               </ul>
               <p className="text-muted-foreground leading-relaxed mt-4">
-                Ambos derechos se protegen bajo el principio del interés superior del niño. La
-                suspensión de visitas solo procede si se acredita riesgo para el menor, nunca por
-                razones económicas.
+                Los dos se protegen según el principio del interés superior del niño. Suspender las
+                visitas solo procede si se acredita un riesgo para el menor, nunca por razones
+                económicas.
               </p>
             </section>
 
@@ -519,9 +518,9 @@ const PensionAlimentosIndex = () => {
               <h2 className="text-base font-semibold text-foreground mb-3">Puntos clave</h2>
               <ul className="text-sm text-muted-foreground space-y-2">
                 <li>Obligación legal, irrenunciable e inembargable.</li>
-                <li>Mediación previa obligatoria antes de demandar.</li>
-                <li>Mínimos y máximos legales definidos por ley.</li>
-                <li>Medidas de apremio y registro ante incumplimiento.</li>
+                <li>Mediación obligatoria antes de demandar.</li>
+                <li>La ley fija un monto mínimo y un máximo.</li>
+                <li>Si no se paga: medidas de apremio e inscripción en el registro de deudores.</li>
               </ul>
             </div>
             <div className="rounded-2xl border border-border bg-muted/40 p-6">

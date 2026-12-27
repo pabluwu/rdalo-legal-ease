@@ -21,13 +21,13 @@ const faqs = [
     id: "naturaleza-divorcio",
     question: "¿Qué es el divorcio en Chile?",
     answer:
-      "Es el acto jurídico y judicial que pone término al vínculo matrimonial, permitiendo a los ex cónyuges recuperar su estado civil de solteros. Se decreta por sentencia judicial y produce efectos personales y patrimoniales.",
+      "Es el acto jurídico y judicial que pone término al vínculo matrimonial y permite a los ex cónyuges recuperar su estado civil de solteros. Se decreta por sentencia judicial y produce efectos personales y patrimoniales.",
   },
   {
     id: "marco-legal",
     question: "¿Qué normas regulan el divorcio en Chile?",
     answer:
-      "La Ley N° 19.947 regula el divorcio vincular, sus tipos, causales, plazos y efectos. La Ley N° 21.394 introdujo mejoras procedimentales y el Código Civil regula efectos patrimoniales.",
+      "La Ley N° 19.947 regula el divorcio vincular, sus tipos, causales, plazos y efectos. La Ley N° 21.394 introdujo mejoras procedimentales, y el Código Civil regula los efectos patrimoniales.",
   },
   {
     id: "tipos-divorcio",
@@ -45,13 +45,13 @@ const faqs = [
     id: "compensacion",
     question: "¿Qué es la compensación económica en el divorcio?",
     answer:
-      "Es un mecanismo destinado a corregir el menoscabo económico del cónyuge que, por dedicarse al hogar o a los hijos, no pudo desarrollar plenamente su vida laboral. No es indemnización ni premio.",
+      "Es un mecanismo para corregir el menoscabo económico del cónyuge que, por dedicarse al hogar o a los hijos, no pudo desarrollar plenamente su vida laboral. No es una indemnización ni un premio.",
   },
   {
     id: "bienes-vivienda",
     question: "¿Cómo se resuelven bienes y vivienda familiar en el divorcio?",
     answer:
-      "Depende del régimen patrimonial. En sociedad conyugal, los bienes adquiridos se liquidan en partes iguales. La vivienda puede declararse bien familiar para proteger a los hijos, impidiendo su venta sin autorización judicial.",
+      "Depende del régimen patrimonial. En sociedad conyugal, los bienes adquiridos se liquidan en partes iguales. La vivienda puede declararse bien familiar para proteger a los hijos, y así no puede venderse sin autorización judicial.",
   },
   {
     id: "oposicion",
@@ -63,7 +63,7 @@ const faqs = [
     id: "hijos",
     question: "¿Qué efectos tiene el divorcio respecto de los hijos?",
     answer:
-      "El divorcio no afecta la filiación ni los deberes parentales. La sentencia debe regular cuidado personal, relación directa y regular y patria potestad, velando por el interés superior del niño.",
+      "El divorcio no afecta la filiación ni los deberes parentales. La sentencia debe regular el cuidado personal, la relación directa y regular y la patria potestad, y velar por el interés superior del niño.",
   },
 ];
 
@@ -289,8 +289,8 @@ const DivorcioEnChile = () => {
               </ol>
               <p className="text-sm text-muted-foreground mt-4">
                 Los tiempos varían según la carga del tribunal, si hay acuerdo entre las partes y
-                si existen puntos controvertidos sobre hijos o bienes. Una consulta con un abogado
-                permite estimar plazos reales para tu caso.
+                si existen puntos controvertidos sobre hijos o bienes. En una consulta con un abogado
+                puedes estimar los plazos reales de tu caso.
               </p>
             </section>
 
@@ -328,10 +328,9 @@ const DivorcioEnChile = () => {
                 Compensación económica: ¿tengo derecho?
               </h2>
               <p className="text-muted-foreground leading-relaxed">
-                La compensación económica no es una indemnización ni un premio, sino un mecanismo
-                destinado a corregir el menoscabo económico sufrido por el cónyuge que, por
-                dedicarse al cuidado del hogar o de los hijos, no pudo desarrollar plenamente su
-                vida laboral.
+                La compensación económica busca corregir el menoscabo económico que sufrió el
+                cónyuge que, por dedicarse al cuidado del hogar o de los hijos, no pudo desarrollar
+                plenamente su vida laboral. No es una indemnización ni un premio.
               </p>
               <div className="space-y-4 mt-4">
                 <div>
@@ -374,9 +373,9 @@ const DivorcioEnChile = () => {
                 <div>
                   <h3 className="text-lg font-semibold text-foreground">Bien familiar</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    Si existen hijos, la vivienda puede ser declarada bien familiar, impidiendo su
-                    venta o gravamen sin autorización judicial, para proteger el interés de los
-                    menores.
+                    Si existen hijos, la vivienda puede declararse bien familiar para proteger el
+                    interés de los menores. Con esa declaración, no puede venderse ni gravarse sin
+                    autorización judicial.
                   </p>
                 </div>
                 <div>
@@ -399,8 +398,8 @@ const DivorcioEnChile = () => {
                 parentales.
               </p>
               <p className="text-muted-foreground leading-relaxed mt-4">
-                La sentencia debe regular cuidado personal, relación directa y regular y patria
-                potestad. El tribunal debe velar por que el acuerdo no perjudique el interés
+                La sentencia debe regular el cuidado personal, la relación directa y regular y la
+                patria potestad. El tribunal debe velar por que el acuerdo no perjudique el interés
                 superior del niño ni su estabilidad emocional.
               </p>
               <p className="text-muted-foreground leading-relaxed mt-4">
@@ -446,7 +445,7 @@ const DivorcioEnChile = () => {
                     >
                       Ley N° 19.947
                     </a>{" "}
-                    introdujo el divorcio vincular en Chile en el año 2004. Regula los tipos de
+                    introdujo el divorcio vincular en Chile en 2004. Regula los tipos de
                     divorcio, las causales, los plazos y los efectos jurídicos del término del
                     matrimonio.
                   </p>
@@ -500,9 +499,9 @@ const DivorcioEnChile = () => {
               <h2 className="text-base font-semibold text-foreground mb-3">Puntos clave</h2>
               <ul className="text-sm text-muted-foreground space-y-2">
                 <li>3 vías: mutuo acuerdo (1 año), unilateral (3 años) o culposo (sin plazo).</li>
-                <li>Sentencia judicial obligatoria para decretar el divorcio.</li>
+                <li>El divorcio solo se decreta por sentencia judicial.</li>
                 <li>El otro cónyuge no puede impedir el divorcio unilateral tras 3 años.</li>
-                <li>Compensación económica según menoscabo, no automática.</li>
+                <li>La compensación económica depende del menoscabo; no es automática.</li>
               </ul>
             </div>
             <div className="rounded-2xl border border-border bg-muted/40 p-6">

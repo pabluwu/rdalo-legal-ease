@@ -26,7 +26,7 @@ const faqs = [
     id: "hasta-cuando",
     question: "¿Hasta cuándo se puede pedir la condonación de la TGR?",
     answer:
-      "Hasta el 15 de abril de 2027 para deudas fiscales y territoriales. Es una ventana de 180 días corridos desde la publicación de la Ley 21.850 y la Tesorería la describe como sin prórroga. El convenio CAE Total tiene un plazo distinto: hasta el 15 de enero de 2027.",
+      "Hasta el 15 de abril de 2027 para deudas fiscales y territoriales. Es una ventana de 180 días corridos desde la publicación de la Ley 21.850 y, según la Tesorería, no tiene prórroga. El convenio CAE Total tiene un plazo distinto: hasta el 15 de enero de 2027.",
   },
   {
     id: "capital",
@@ -115,8 +115,8 @@ const CondonacionTgr = () => {
               </h1>
               <p className="text-lg text-muted-foreground max-w-3xl">
                 La Ley de Reconstrucción abrió una ventana para pagar deudas con la Tesorería
-                sin la mayor parte de los intereses y multas. Qué deudas entran, cuánto se
-                ahorra al contado o en cuotas, y qué errores hacen perder el beneficio.
+                sin la mayor parte de los intereses y multas. Te explicamos qué deudas entran,
+                cuánto ahorras al contado o en cuotas y qué errores hacen perder el beneficio.
               </p>
               <AuthorByline updatedAt="9 de diciembre de 2026" />
             </div>
@@ -207,10 +207,8 @@ const CondonacionTgr = () => {
                   . Las grandes empresas quedan fuera.
                 </li>
                 <li>
-                  Deudas <strong className="text-foreground">fiscales</strong> (impuestos girados
-                  por la TGR, como IVA o renta impagos) y{" "}
-                  <strong className="text-foreground">territoriales</strong> (contribuciones de
-                  bienes raíces).
+                  Deudas fiscales (impuestos girados por la TGR, como IVA o renta impagos) y
+                  territoriales (contribuciones de bienes raíces).
                 </li>
                 <li>
                   Solo deudas con vencimiento <strong className="text-foreground">anterior al 31
@@ -354,7 +352,7 @@ const CondonacionTgr = () => {
                 Si tienes 65 años o más y debes contribuciones de tu vivienda principal, mira
                 también la exención que rige desde el 1 de enero de 2027: se solicita hasta el
                 31 de diciembre de 2026 y exige no tener deudas de contribuciones, así que
-                regularizar primero puede abrir esa puerta.
+                regularizar primero puede dejarte en condiciones de pedirla.
               </p>
             </section>
 

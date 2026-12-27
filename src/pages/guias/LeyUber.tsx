@@ -46,7 +46,7 @@ const faqs = [
     id: "antiguedad",
     question: "¿Qué antigüedad puede tener mi auto?",
     answer:
-      "La ley la deja como máximo igual a la de los taxis y remite el detalle al reglamento. Según lo informado sobre el reglamento, la primera inscripción admitiría vehículos de hasta 5 años y la operación llegaría hasta los 15 años, sin cilindrada mínima. Son datos de prensa que debes confirmar en el decreto publicado.",
+      "La ley fija como tope la que se permite a los taxis y deja el detalle al reglamento. Según lo informado sobre el reglamento, la primera inscripción admitiría vehículos de hasta 5 años y la operación llegaría hasta los 15 años, sin cilindrada mínima. Son datos de prensa que debes confirmar en el decreto publicado.",
   },
   {
     id: "pasajero-multa",
@@ -58,7 +58,7 @@ const faqs = [
     id: "relacion-laboral",
     question: "¿Soy trabajador de la app?",
     answer:
-      "La Ley 21.553 no lo define. Que un conductor quede bajo la Ley 21.431 de plataformas digitales, bajo un contrato de trabajo común o como independiente depende de cómo se desarrolle el trabajo en cada caso. Es un punto en que conviene asesorarse con tus antecedentes a la vista.",
+      "La Ley 21.553 no lo define. Que un conductor quede bajo la Ley 21.431 de plataformas digitales, bajo un contrato de trabajo común o como independiente depende de cómo se desarrolle el trabajo en cada caso. Para saber cuál aplica en tu caso, conviene asesorarte con tus antecedentes a la vista.",
   },
 ];
 
@@ -126,11 +126,11 @@ const LeyUber = () => {
                 Ley Uber en Chile: cuándo entra en vigencia y qué exige a conductores, autos y apps
               </h1>
               <p className="text-lg text-muted-foreground max-w-3xl">
-                La «Ley Uber» es la Ley 21.553, publicada en 2023 pero que todavía no rige:
+                La «Ley Uber» es la Ley 21.553. Se publicó en 2023, pero todavía no rige:
                 empezará a regir 30 días después de que se publique su reglamento en
                 el Diario Oficial. La Contraloría ya tomó razón de ese reglamento el 10 de
-                diciembre de 2026; falta su publicación. Aquí está qué exige, qué plazos
-                tendrás y qué multas contempla.
+                diciembre de 2026 y falta que se publique. Abajo verás qué exige, con qué
+                plazos y qué multas contempla.
               </p>
               <AuthorByline autor="miguel" updatedAt="15 de diciembre de 2026" />
             </div>
@@ -167,7 +167,7 @@ const LeyUber = () => {
                 , que «regula a las aplicaciones de transporte remunerado de pasajeros y los
                 servicios que a través de ellas se presten», se publicó en el Diario Oficial el
                 19 de abril de 2023. Según la Biblioteca del Congreso Nacional (BCN) no ha sido
-                modificada. Lo nuevo no es una ley distinta, sino su reglamento. Por la sigla de las empresas que
+                modificada: lo que está por salir es su reglamento. Por la sigla de las empresas que
                 regula también se la conoce como «ley EAT».
               </p>
               <p className="text-muted-foreground leading-relaxed mt-4">
@@ -237,7 +237,7 @@ const LeyUber = () => {
                 </table>
               </div>
               <p className="text-muted-foreground leading-relaxed mt-4">
-                El plazo de gracia es asimétrico: quien ya trabaja en una app tiene una ventana de
+                El plazo de gracia no es igual para todos: quien ya trabaja en una app tiene
                 seis meses para inscribirse, y quien llegue después puede quedar esperando con el
                 cupo cerrado. Actualizaremos esta guía con fechas exactas cuando se publique el
                 decreto.
@@ -438,9 +438,9 @@ const LeyUber = () => {
                 <strong className="text-foreground">Relación laboral.</strong> La Ley 21.553 no
                 dice si los conductores son dependientes o independientes ni se remite a la{" "}
                 <a href="https://www.bcn.cl/leychile/navegar?idLey=21431" {...ext}>Ley 21.431</a>{" "}
-                sobre trabajadores de plataformas digitales. Lo que sí hace es obligar a la app a
-                fijar causales y un procedimiento de apelación antes de bloquear una cuenta, lo
-                que da una protección de procedimiento, no una protección laboral. Qué régimen se
+                sobre trabajadores de plataformas digitales. Sí obliga a la app a fijar causales y
+                un procedimiento de apelación antes de bloquear una cuenta, pero esa es una
+                garantía de procedimiento y no una protección laboral. Qué régimen se
                 aplica depende de los hechos de cada caso. Si necesitas saber qué te
                 corresponde, por ejemplo si te desvincularon, revisa también la{" "}
                 <Link className="text-primary underline" to="/guias/finiquito">guía de finiquito</Link>.

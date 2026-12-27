@@ -27,19 +27,19 @@ const faqs = [
     id: "patria-potestad",
     question: "¿En qué se diferencia el cuidado personal de la patria potestad?",
     answer:
-      "El cuidado personal se relaciona con la tenencia física y la responsabilidad cotidiana del niño. La patria potestad dice relación con la administración de los bienes del hijo y su representación legal.",
+      "El cuidado personal tiene que ver con la tenencia física y la responsabilidad cotidiana del niño. La patria potestad se refiere a la administración de los bienes del hijo y a su representación legal.",
   },
   {
     id: "corresponsabilidad",
     question: "¿Qué establece la ley sobre corresponsabilidad parental?",
     answer:
-      "La Ley N° 20.680 introdujo el principio de corresponsabilidad parental, estableciendo que ambos padres deben participar de manera activa, equitativa y permanente en la crianza de los hijos, vivan juntos o separados.",
+      "La Ley N° 20.680 introdujo el principio de corresponsabilidad parental: ambos padres deben participar de manera activa, equitativa y permanente en la crianza de los hijos, vivan juntos o separados.",
   },
   {
     id: "quien-tiene",
     question: "¿Cómo se determina quién tiene el cuidado personal?",
     answer:
-      "Puede fijarse por acuerdo entre los padres mediante escritura pública o acta ante el Registro Civil, por falta de acuerdo con el padre o madre con quien el hijo convive, o por resolución judicial considerando el interés superior del niño.",
+      "Hay tres vías. Los padres pueden acordarlo por escritura pública o acta ante el Registro Civil. A falta de acuerdo, queda con el padre o madre con quien el hijo convive. Y también puede fijarlo el juez, considerando el interés superior del niño.",
   },
   {
     id: "criterios-tribunal",
@@ -57,7 +57,7 @@ const faqs = [
     id: "relacion-directa",
     question: "¿Qué es la relación directa y regular?",
     answer:
-      "Es el derecho del niño a mantener contacto permanente y significativo con el padre o madre con quien no vive. No es un favor del cuidador, sino un derecho fundamental del hijo.",
+      "Es el derecho del niño a mantener contacto permanente y significativo con el padre o madre con quien no vive. Es un derecho fundamental del hijo, no un favor que concede el cuidador.",
   },
   {
     id: "incumplimiento-visitas",
@@ -69,7 +69,7 @@ const faqs = [
     id: "abuelos",
     question: "¿Los abuelos tienen derecho a relación directa y regular?",
     answer:
-      "La ley reconoce el derecho de los abuelos a mantener contacto con sus nietos, protegido por el artículo 229-2 del Código Civil, como parte del interés superior del niño.",
+      "Sí. La ley reconoce el derecho de los abuelos a mantener contacto con sus nietos como parte del interés superior del niño. Lo protege el artículo 229-2 del Código Civil.",
   },
 ];
 
@@ -143,9 +143,9 @@ const VisitasCuidadoPersonalIndex = () => {
                 Cuidado personal y relación directa y regular en Chile
               </h1>
               <p className="text-lg text-muted-foreground max-w-3xl">
-                Guía jurídica sobre cuidado personal y relación directa y regular: conceptos,
-                marco legal, criterios judiciales, requisitos, régimen de visitas, incumplimientos,
-                modificaciones y derecho de los abuelos.
+                Qué es el cuidado personal, quién puede tenerlo y con qué criterios decide el juez.
+                También cómo funciona la relación directa y regular (régimen de visitas), qué hacer
+                si no se cumple, cuándo se puede modificar y qué derechos tienen los abuelos.
               </p>
               <AuthorByline updatedAt="21 de septiembre de 2026" />
             </div>
@@ -203,8 +203,8 @@ const VisitasCuidadoPersonalIndex = () => {
                 del niño.
               </p>
               <p className="text-muted-foreground leading-relaxed mt-4">
-                No debe confundirse con la patria potestad, que dice relación con la administración
-                de los bienes del hijo y su representación legal.
+                Es distinto de la patria potestad, que se refiere a la administración de los bienes
+                del hijo y a su representación legal.
               </p>
             </section>
 
@@ -227,9 +227,9 @@ const VisitasCuidadoPersonalIndex = () => {
                     >
                       Ley N° 20.680
                     </a>{" "}
-                    introdujo el principio de corresponsabilidad parental, eliminando la regla
+                    introdujo el principio de corresponsabilidad parental y eliminó la regla
                     histórica que entregaba automáticamente el cuidado personal a la madre.
-                    Actualmente, la ley establece que ambos padres deben participar de manera
+                    Hoy la ley establece que ambos padres deben participar de manera
                     activa, equitativa y permanente en la crianza de los hijos, vivan juntos o
                     separados.
                   </p>
@@ -264,8 +264,8 @@ const VisitasCuidadoPersonalIndex = () => {
                   </h3>
                   <p className="text-muted-foreground leading-relaxed">
                     El juez de familia puede asignar el cuidado personal a uno de los padres o
-                    establecer un cuidado compartido, siempre considerando el interés superior del
-                    niño.
+                    establecer un cuidado compartido. En ambos casos decide considerando el interés
+                    superior del niño.
                   </p>
                 </div>
               </div>
@@ -287,7 +287,7 @@ const VisitasCuidadoPersonalIndex = () => {
                 <li>informes periciales psicológicos y sociales</li>
               </ul>
               <p className="text-muted-foreground leading-relaxed mt-4">
-                Estos criterios se encuentran regulados en el artículo 225-2 del Código Civil.
+                Estos criterios están regulados en el artículo 225-2 del Código Civil.
               </p>
             </section>
 
@@ -296,7 +296,7 @@ const VisitasCuidadoPersonalIndex = () => {
                 5. Requisitos para demandar cuidado personal
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                Para iniciar una demanda de cuidado personal se requiere:
+                Para presentar una demanda de cuidado personal necesitas:
               </p>
               <ul className="list-disc list-outside ml-5 text-muted-foreground space-y-1">
                 <li>certificado de nacimiento del hijo</li>
@@ -312,8 +312,8 @@ const VisitasCuidadoPersonalIndex = () => {
               </h2>
               <p className="text-muted-foreground leading-relaxed">
                 La relación directa y regular es el derecho del niño a mantener contacto permanente
-                y significativo con el padre o madre con quien no vive. No constituye un favor del
-                cuidador, sino un derecho fundamental del hijo.
+                y significativo con el padre o madre con quien no vive. Es un derecho fundamental
+                del hijo, no un favor que concede el cuidador.
               </p>
               <p className="text-muted-foreground leading-relaxed mt-4">
                 Si tu caso también involucra pensión de alimentos, revisa nuestra{" "}
@@ -336,7 +336,7 @@ const VisitasCuidadoPersonalIndex = () => {
                 <div>
                   <h3 className="text-lg font-semibold text-foreground">7.1 Régimen ordinario</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    Corresponde al calendario habitual de visitas, como fines de semana alternados
+                    Es el calendario habitual de visitas, como fines de semana alternados
                     o días de semana determinados.
                   </p>
                 </div>
@@ -355,7 +355,7 @@ const VisitasCuidadoPersonalIndex = () => {
                 8. Incumplimiento del régimen de visitas
               </h2>
               <p className="text-muted-foreground leading-relaxed">
-                El incumplimiento puede provenir del cuidador o del progenitor visitante.
+                Puede incumplirlo el padre o madre que tiene el cuidado del niño o el que lo visita.
               </p>
               <div className="space-y-4 mt-4">
                 <div>
@@ -377,8 +377,8 @@ const VisitasCuidadoPersonalIndex = () => {
                     8.2 Cuando el padre visitante no asiste
                   </h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    La inasistencia reiterada puede justificar la suspensión o modificación del
-                    régimen, para proteger la estabilidad emocional del niño.
+                    Faltar a las visitas de forma reiterada puede justificar que se suspenda o
+                    modifique el régimen, para proteger la estabilidad emocional del niño.
                   </p>
                 </div>
               </div>
@@ -406,8 +406,8 @@ const VisitasCuidadoPersonalIndex = () => {
                 <div>
                   <h3 className="text-lg font-semibold text-foreground">9.2 Procedimiento</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    Se requiere mediación previa y, de fracasar, demanda judicial acompañada de
-                    antecedentes que acrediten el nuevo escenario.
+                    Primero hay que pasar por mediación. Si no hay acuerdo, se presenta una demanda
+                    con antecedentes que acrediten el cambio de circunstancias.
                   </p>
                 </div>
               </div>
@@ -439,8 +439,8 @@ const VisitasCuidadoPersonalIndex = () => {
                     <li>conflictos graves que priven al niño de su identidad familiar</li>
                   </ul>
                   <p className="text-muted-foreground leading-relaxed mt-4">
-                    El régimen concedido suele ser acotado y siempre subordinado al bienestar del
-                    menor.
+                    Cuando el tribunal lo concede, el régimen suele ser acotado y siempre queda
+                    subordinado al bienestar del niño.
                   </p>
                 </div>
               </div>
@@ -465,10 +465,10 @@ const VisitasCuidadoPersonalIndex = () => {
             <div className="rounded-2xl border border-border bg-card p-6">
               <h2 className="text-base font-semibold text-foreground mb-3">Puntos clave</h2>
               <ul className="text-sm text-muted-foreground space-y-2">
-                <li>Corresponsabilidad parental activa, equitativa y permanente.</li>
-                <li>Criterios judiciales definidos por el Código Civil.</li>
-                <li>Relación directa y regular como derecho del niño.</li>
-                <li>Modificaciones posibles por cambios de circunstancias.</li>
+                <li>Ambos padres deben participar en la crianza de forma activa, equitativa y permanente.</li>
+                <li>El juez decide el cuidado personal con los criterios del Código Civil.</li>
+                <li>La relación directa y regular es un derecho del niño.</li>
+                <li>Si cambian las circunstancias, el cuidado personal y las visitas se pueden modificar.</li>
               </ul>
             </div>
             <div className="rounded-2xl border border-border bg-muted/40 p-6">
