@@ -6,12 +6,15 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { buildFaqJsonLd } from "@/seo/faqJsonLd";
 
 const faqs = [
   {
     id: "pension-impaga",
     question:
       "¿Qué puedo hacer si el padre o madre no paga la pensión de alimentos?",
+    texto:
+      "Si el otro progenitor no paga la pensión de alimentos, los pasos a seguir dependen de tu situación: Pensión ya regulada: Verificamos cuántos meses adeuda (continuos o discontinuos). Con eso iniciamos el cobro ordinario de pensión de alimentos. Si no tiene fondos disponibles, avanzamos al cobro extraordinario y solicitamos su inscripción en el Registro Nacional de Deudores de Pensiones de Alimentos. Pensión no regulada: Revisamos si existe una mediación previa y su fecha. Si la mediación está frustrada, podemos presentar una demanda de alimentos para fijar la pensión y luego gestionar el cobro de la deuda.",
     answer: (
       <>
         <p>
@@ -54,6 +57,8 @@ const faqs = [
   {
     id: "visitas-impedidas",
     question: "¿Qué hago si no me dejan ver a mi hijo?",
+    texto:
+      "Si no te permiten ver a tu hijo, el procedimiento dependerá de si las visitas están o no reguladas. Si las visitas están reguladas (por conciliación o sentencia): se debe dejar constancia del impedimento y luego iniciar una mediación. Si no hay acuerdo, se puede presentar una demanda de modificación de relación directa y regular para ajustar o reforzar el régimen de visitas. Si las visitas no están reguladas: se debe comenzar con la mediación obligatoria y, si esta se frustra, presentar una demanda de relación directa y regular para establecer formalmente el régimen de visitas.",
     answer: (
       <>
         <p>
@@ -90,6 +95,8 @@ const faqs = [
   {
     id: "modificar-pension",
     question: "¿Qué pasa si quiero modificar la pensión?",
+    texto:
+      "Si necesitas modificar la pensión de alimentos en Chile —ya sea aumentarla, rebajarla o solicitar su cese— debes presentar una demanda de modificación de pensión ante el Tribunal de Familia. Este procedimiento permite ajustar el monto cuando cambian las circunstancias del hijo o del padre/madre que paga la pensión.",
     answer: (
       <>
         <p>
@@ -114,11 +121,13 @@ const faqs = [
   {
     id: "divorcio-chile",
     question: "¿Cómo funciona el divorcio en Chile?",
+    texto:
+      "En Chile, el divorcio puede tramitarse de tres maneras: unilateral, de común acuerdo o por culpa (también llamado divorcio sanción). Divorcio unilateral: requiere 3 años de cese de convivencia debidamente notificado. Divorcio de mutuo acuerdo: requiere 1 año de cese de convivencia debidamente notificada, y la presentación del acuerdo completo y suficiente, especialmente si hay hijos menores.",
     answer: (
       <>
         <p>
           En Chile, el <strong>divorcio</strong> puede tramitarse de tres
-          maneras:
+          maneras:{" "}
           <strong>unilateral</strong>, <strong>de común acuerdo</strong> o
           <strong> por culpa</strong> (también llamado <em>divorcio sanción</em>
           ).
@@ -133,7 +142,7 @@ const faqs = [
           <li className="pl-2">
             <strong>Divorcio de mutuo acuerdo: </strong>
             requiere <strong>1 año de cese de convivencia</strong> debidamente
-            notificada, y la presentación del
+            notificada, y la presentación del{" "}
             <strong>acuerdo completo y suficiente</strong>, especialmente si hay
             hijos menores.
           </li>
@@ -158,6 +167,8 @@ const faqs = [
   {
     id: "cuidado-personal",
     question: "¿Cómo puedo obtener el cuidado personal de mi hijo?",
+    texto:
+      "Para obtener el cuidado personal de tu(s) hijo(s) en Chile, debes demostrar ante el Tribunal de Familia que esta opción es lo más adecuado para su bienestar. El proceso comienza generalmente con una mediación obligatoria y, si no hay acuerdo, se presenta una demanda de cuidado personal. El tribunal evalúa el interés superior del niño, su entorno, vínculo con cada progenitor y las condiciones de cuidado antes de decidir.",
     answer: (
       <>
         <p>
@@ -200,6 +211,8 @@ const faqs = [
   {
     id: "mediacion",
     question: "¿Es obligatorio ir a mediación antes de demandar?",
+    texto:
+      "Sí. En Chile, la mediación es obligatoria antes de presentar una demanda en la mayoría de los asuntos de familia, como alimentos, cuidado personal y relación directa y regular. Solo se puede omitir cuando existen situaciones excepcionales, como violencia intrafamiliar o cuando no es posible notificar a la otra parte. Si la mediación termina frustrada, puedes presentar la demanda ante el tribunal. La constancia de mediación frustrada es un requisito para continuar el proceso judicial en estos casos.",
     answer: (
       <>
         <p>
@@ -231,6 +244,12 @@ const faqs = [
     ),
   },
 ];
+
+// `texto` es la respuesta en texto plano, frase por frase igual a la visible
+// (sin la línea final que enlaza a la guía). scripts/check-faq.mjs lo verifica.
+export const faqJsonLd = buildFaqJsonLd(
+  faqs.map((faq) => ({ question: faq.question, text: faq.texto })),
+);
 
 const FAQ = () => {
   return (

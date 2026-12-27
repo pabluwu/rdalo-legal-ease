@@ -9,7 +9,7 @@
     "build:dev": "vite-react-ssg build -m development && npm run seo:postbuild",
     "lint": "eslint .",
     "preview": "vite preview",
-    "seo:postbuild": "node scripts/gen-sitemap.mjs dist && node scripts/fix-charset.mjs dist",
+    "seo:postbuild": "node scripts/gen-sitemap.mjs dist && node scripts/fix-charset.mjs dist && node scripts/check-faq.mjs dist",
     "test:calculo": "node scripts/test-calculo-alimentos.mjs",
     "test:finiquito": "node scripts/test-calculo-finiquito.mjs",
     "test:posesion": "node scripts/test-calculo-posesion.mjs"

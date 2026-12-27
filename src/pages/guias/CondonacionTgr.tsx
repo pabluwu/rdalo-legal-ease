@@ -6,6 +6,7 @@ import Seo from "@/seo/Seo";
 import { buildArticleJsonLd } from "@/seo/articleJsonLd";
 import AsistenteLegal from "@/components/AsistenteLegal";
 import { buildBreadcrumbJsonLd } from "@/seo/breadcrumbJsonLd";
+import { buildFaqJsonLd } from "@/seo/faqJsonLd";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -20,8 +21,6 @@ import { waLink } from "@/lib/contacto";
 // Después de esa fecha hay que reescribirla como guía de convenios TGR en general,
 // sin cambiar la URL (por eso el slug no lleva año ni número de ley).
 
-// Sin FAQPage: Google retiró esos resultados enriquecidos en mayo de 2026. Las
-// preguntas se quedan como contenido visible.
 const faqs = [
   {
     id: "hasta-cuando",
@@ -55,6 +54,10 @@ const faqs = [
   },
 ];
 
+const faqJsonLd = buildFaqJsonLd(
+  faqs.map((faq) => ({ question: faq.question, text: faq.answer })),
+);
+
 const articleJsonLd = buildArticleJsonLd({
   headline: "Condonación de deudas TGR: convenio o pago al contado hasta el 15 de abril de 2027",
   description:
@@ -77,7 +80,7 @@ const CondonacionTgr = () => {
         title="Condonación de deudas TGR 2027: convenio y plazos | Acuérdalo"
         description="Condonación de hasta 100% de intereses y 80% de multas en Tesorería (Ley 21.850). Quién califica, convenio en 48 cuotas y plazo al 15 de abril de 2027."
         robots="index,follow"
-        jsonLd={[articleJsonLd, breadcrumbJsonLd]}
+        jsonLd={[articleJsonLd, breadcrumbJsonLd, faqJsonLd]}
       />
       <Navbar />
       <div className="pt-16">

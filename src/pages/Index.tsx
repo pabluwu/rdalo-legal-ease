@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import Pricing from "@/components/Pricing";
-import FAQ from "@/components/FAQ";
+import FAQ, { faqJsonLd } from "@/components/FAQ";
 import HowWeWork from "@/components/HowWeWork";
 import Equipo from "@/components/Equipo";
 import FinalCTA from "@/components/FinalCTA";
@@ -74,7 +74,7 @@ const Index = () => {
       <Seo
         title="Acuérdalo, estudio jurídico online en Chile | Familia, laboral, civil"
         description="Estudio jurídico 100% online en Chile. Asesoría en derecho de familia, laboral, civil, tributario y trámites extrajudiciales. Primera orientación gratuita."
-        jsonLd={[organizationJsonLd, websiteJsonLd]}
+        jsonLd={[organizationJsonLd, websiteJsonLd, faqJsonLd]}
       />
       <Navbar />
       <div className="pt-16">

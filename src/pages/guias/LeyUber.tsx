@@ -6,6 +6,7 @@ import Seo from "@/seo/Seo";
 import { buildArticleJsonLd } from "@/seo/articleJsonLd";
 import AsistenteLegal from "@/components/AsistenteLegal";
 import { buildBreadcrumbJsonLd } from "@/seo/breadcrumbJsonLd";
+import { buildFaqJsonLd } from "@/seo/faqJsonLd";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -22,8 +23,6 @@ import { waLink } from "@/lib/contacto";
 // vienen de prensa (clase de licencia, seguros, requisitos del auto); y (2) cuando la ley
 // rija, para pasar la redacción a presente. La URL no lleva año ni número para no envejecer.
 
-// Sin FAQPage: Google retiró esos resultados enriquecidos en mayo de 2026. Las
-// preguntas se quedan como contenido visible.
 const faqs = [
   {
     id: "cuando-vigencia",
@@ -63,6 +62,10 @@ const faqs = [
   },
 ];
 
+const faqJsonLd = buildFaqJsonLd(
+  faqs.map((faq) => ({ question: faq.question, text: faq.answer })),
+);
+
 const articleJsonLd = buildArticleJsonLd({
   headline: "Ley Uber en Chile: cuándo entra en vigencia y qué exige a conductores, autos y apps",
   description:
@@ -89,7 +92,7 @@ const LeyUber = () => {
         title="Ley Uber: cuándo rige y qué piden a conductores | Acuérdalo"
         description="Ley Uber (Ley 21.553): estado del reglamento, cuándo empieza a regir, qué exige a conductores y autos de apps de transporte en Chile y multas en UTM."
         robots="index,follow"
-        jsonLd={[articleJsonLd, breadcrumbJsonLd]}
+        jsonLd={[articleJsonLd, breadcrumbJsonLd, faqJsonLd]}
       />
       <Navbar />
       <div className="pt-16">

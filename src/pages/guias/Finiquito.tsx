@@ -6,6 +6,7 @@ import Seo from "@/seo/Seo";
 import { buildArticleJsonLd } from "@/seo/articleJsonLd";
 import AsistenteLegal from "@/components/AsistenteLegal";
 import { buildBreadcrumbJsonLd } from "@/seo/breadcrumbJsonLd";
+import { buildFaqJsonLd } from "@/seo/faqJsonLd";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -18,8 +19,6 @@ import { waLink } from "@/lib/contacto";
 
 const CODIGO_DEL_TRABAJO = "https://www.bcn.cl/leychile/navegar?idNorma=207436";
 
-// Sin FAQPage: Google retiró esos resultados enriquecidos en mayo de 2026. Las
-// preguntas se quedan como contenido visible.
 const faqs = [
   {
     id: "plazo-pago",
@@ -53,6 +52,10 @@ const faqs = [
   },
 ];
 
+const faqJsonLd = buildFaqJsonLd(
+  faqs.map((faq) => ({ question: faq.question, text: faq.answer })),
+);
+
 const articleJsonLd = buildArticleJsonLd({
   headline: "Finiquito en Chile: plazos, qué te deben pagar y cómo firmar con reserva de derechos",
   description:
@@ -75,7 +78,7 @@ const Finiquito = () => {
         title="Finiquito en Chile: plazos, pago y reserva de derechos | Acuérdalo"
         description="Qué incluye tu finiquito según la causal, el plazo de 10 días hábiles para pagarlo, cómo firmar con reserva de derechos y qué hacer si no te pagan."
         robots="index,follow"
-        jsonLd={[articleJsonLd, breadcrumbJsonLd]}
+        jsonLd={[articleJsonLd, breadcrumbJsonLd, faqJsonLd]}
       />
       <Navbar />
       <div className="pt-16">
