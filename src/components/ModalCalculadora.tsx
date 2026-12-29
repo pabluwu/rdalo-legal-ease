@@ -80,10 +80,7 @@ const ModalCalculadora: React.FC<ModalCalculadoraProps> = ({
       montoCalculado,
       numeroHijos,
       respuestas,
-      contacto: {
-        ...contacto,
-        email: contacto.email.trim() === "" ? "test@test.cl" : contacto.email,
-      },
+      contacto: { ...contacto, email: contacto.email.trim() },
     });
   };
 
@@ -269,12 +266,14 @@ const ModalCalculadora: React.FC<ModalCalculadoraProps> = ({
             </div>
           </div>
           <div className="space-y-1">
-            <Label htmlFor="email" className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Email (Opcional)</Label>
+            <Label htmlFor="email" className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Email</Label>
             <div className="relative">
               <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <Input
                 id="email"
+                required
                 type="email"
+                autoComplete="email"
                 placeholder="tu@email.com"
                 value={contacto.email}
                 onChange={(e) => setContacto({ ...contacto, email: e.target.value })}

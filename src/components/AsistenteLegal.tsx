@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Send, Sparkles, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import TextoAsistente from "@/components/TextoAsistente";
 import { waLink } from "@/lib/contacto";
 
 const API_URL = "https://api.acuerdalo.cl/api/asistente";
@@ -261,10 +262,10 @@ const AsistenteLegal = ({
                 className={
                   t.rol === "usuario"
                     ? "ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-primary px-4 py-2.5 text-sm text-primary-foreground"
-                    : "mr-auto max-w-[90%] text-sm leading-relaxed whitespace-pre-wrap"
+                    : "mr-auto max-w-[90%] text-sm leading-relaxed"
                 }
               >
-                {t.texto}
+                {t.rol === "asistente" ? <TextoAsistente texto={t.texto} /> : t.texto}
               </div>
             ))}
             {cargando && turnos[turnos.length - 1]?.rol === "usuario" && (

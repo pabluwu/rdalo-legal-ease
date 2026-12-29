@@ -54,8 +54,7 @@ const FinalCTA = () => {
       });
 
       if (!response.ok) {
-        const errorText = await response.text().catch(() => "");
-        throw new Error(errorText || "No se pudo enviar el mensaje. Intenta nuevamente.");
+        throw new Error("No se pudo enviar el mensaje. Intenta nuevamente o escríbenos por WhatsApp.");
       }
 
       return response.json().catch(() => null);

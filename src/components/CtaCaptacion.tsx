@@ -52,7 +52,7 @@ const CtaCaptacion = ({
   const fuerte = nivel === "fuerte";
   const digitos = whatsapp.replace(/\D/g, "");
   const telefonoValido = /^569\d{8}$/.test(digitos);
-  const correoValido = correo.trim() === "" || /^\S+@\S+\.\S+$/.test(correo.trim());
+  const correoValido = /^\S+@\S+\.\S+$/.test(correo.trim());
   const puedeEnviar = nombre.trim().length >= 2 && telefonoValido && correoValido && !enviando;
 
   const enviar = async (e: React.FormEvent) => {
@@ -71,7 +71,7 @@ const CtaCaptacion = ({
         "CONTACTO:",
         `- Nombre: ${nombre.trim()}`,
         `- WhatsApp: ${whatsapp.trim()}`,
-        `- Email: ${correo.trim() || "No indicado"}`,
+        `- Email: ${correo.trim()}`,
       ].join("\n");
 
       // Build de revisión (VITE_STAGING=1): no se envía nada a la API real para
@@ -90,8 +90,7 @@ const CtaCaptacion = ({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           nombre: nombre.trim(),
-          // La API exige el campo; el correo es opcional en el formulario.
-          correo: correo.trim() || "No indicado",
+          correo: correo.trim(),
           telefono: whatsapp.trim(),
           mensaje,
         }),
@@ -226,13 +225,14 @@ const CtaCaptacion = ({
               )}
             </div>
             <div className="space-y-2">
-              <Label htmlFor={`cta-${origen}-correo`}>Correo (opcional)</Label>
+              <Label htmlFor={`cta-${origen}-correo`}>Correo</Label>
               <Input
                 id={`cta-${origen}-correo`}
                 type="email"
                 value={correo}
                 onChange={(e) => setCorreo(e.target.value)}
                 autoComplete="email"
+                required
               />
             </div>
 
